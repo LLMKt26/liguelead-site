@@ -649,6 +649,28 @@
   @media(max-width:920px){.chan-visual.inline .stage{padding:26px 16px}.chan-visual.inline .phone{width:min(210px,74%)}}
   @media(max-width:640px){.chan{grid-template-columns:30px 1fr 20px}.flowstrip{align-items:flex-start;padding:20px}.trust .card.safe .safe-q{font-size:19px}}
 
+  /* menu do quadro */
+  .top-nav{gap:19px}
+  .top .wrap{gap:14px}
+  .top-nav a,.top .btn-sm{white-space:nowrap}
+  .top .logo{flex:0 0 auto}
+  .top .logo img{width:auto;max-width:none}
+  @media(max-width:1240px) and (min-width:901px){.top-nav{gap:16px;font-size:14.5px}.top .wrap{gap:14px}.top .btn-sm{padding:11px 14px;font-size:13.5px}.top-nav .nav-login{padding:9px 12px;font-size:13.5px;margin-left:2px}}
+  @media(max-width:1140px) and (min-width:901px){.top .wrap>.btn-sm{display:none}}
+  /* chamada produtos */
+  .chan-more{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:22px;padding:17px 20px;border:1.5px solid var(--purple);border-radius:12px;font-size:17px;font-weight:700;color:var(--purple);line-height:1.25;transition:background-color .3s var(--ease),color .3s var(--ease)}
+  .chan-more svg{width:18px;height:18px;flex:0 0 auto;transition:transform .3s var(--ease)}
+  .chan-more small{flex-basis:100%;font-size:14.5px;font-weight:300;color:var(--muted);transition:color .3s var(--ease)}
+  .chan-more:hover{background:var(--purple);color:#fff}
+  .chan-more:hover small{color:rgba(255,255,255,.8)}
+  .chan-more:hover svg{transform:translateX(4px)}
+  .prob-data{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:26px;border-top:1px solid var(--black-line);width:100%}
+  .prob-data li{padding:16px 16px 0 0}
+  .prob-data li+li{padding-left:16px;border-left:1px solid var(--black-line)}
+  .prob-data b{display:block;font-size:clamp(24px,2.6vw,32px);line-height:1;color:var(--teal);letter-spacing:-.02em}
+  .prob-data span{display:block;margin-top:6px;font-size:13.5px;line-height:1.35;color:var(--on-black-muted)}
+  .prob-src{margin-top:14px;font-size:12.5px;line-height:1.4;color:var(--on-black-muted);opacity:.8}
+  @media(max-width:640px){.prob-data{grid-template-columns:1fr}.prob-data li{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--black-line)}.prob-data li:first-child{border-top:none}.prob-data li+li{padding-left:0;border-left:none}.prob-data span{margin-top:0}}
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
@@ -680,12 +702,13 @@
 <header class="top" id="topo">
   <div class="wrap">
     <a class="logo" href="../" aria-label="LigueLead"><img src="../assets/logo-ll.webp" alt="LigueLead" width="93" height="30"></a>
-    <nav class="top-nav" id="topNav" aria-label="Seções">
+    <nav class="top-nav" id="topNav" aria-label="Páginas">
       <a href="../">Home</a>
-      <a href="#infraestrutura">Infraestrutura</a>
-      <a href="#como-usar">Como usar</a>
-      <a href="#metodologia">Metodologia</a>
-      <a href="#casos">Casos</a>
+      <a href="../quem-somos/">Quem somos</a>
+      <a href="../produtos/">Produtos</a>
+      <a href="../clientes/">Clientes</a>
+      <a href="../metodologia/?n=ecommerce">Metodologia</a>
+      <a href="../revenda/">Revenda</a>
       <a href="#contato" data-goform>Contato</a>
       <a class="nav-login" href="https://areadocliente.liguelead.app.br/login" target="_blank" rel="noopener">Acessar plataforma</a>
     </nav>
@@ -753,9 +776,11 @@
     <div class="prob">
       <div class="sec-head reveal" style="margin-bottom:0">
         <span class="label dark"><svg><use href="#i-check"/></svg>O problema real</span>
-        <h2 class="h2">O problema não é o seu produto. <span class="t">É o que acontece no checkout.</span></h2>
-        <p class="lead">Você paga pelo clique, o cliente escolhe, põe no carrinho e some. O e-mail de carrinho abandonado vai pro spam, o WhatsApp bloqueia, e o remarketing cobra de novo por alguém que já era seu.</p>
-        <a class="btn" href="#metodologia">Conheça a Blindagem de Atenção</a>
+        <h2 class="h2">8 em cada 10 carrinhos da sua loja <span class="t">são abandonados antes do pagamento.</span></h2>
+        <p class="lead">Você paga pelo clique, o cliente escolhe, põe no carrinho e some. O e-mail de carrinho abandonado vai pro spam, o WhatsApp bloqueia, e o remarketing cobra de novo por alguém que já era seu. O problema não é o seu produto: é o que acontece no checkout.</p>
+        <ul class="prob-data"><li><b>82%</b><span>dos carrinhos são abandonados no e-commerce brasileiro</span></li><li><b>70%</b><span>é a média global de abandono de carrinho</span></li><li><b>+80%</b><span>é quanto cai a chance de receber se o PIX não é pago em 3 minutos</span></li></ul>
+        <p class="prob-src">Fontes: E-commerce Radar (Brasil), Baymard Institute (média global) e material da LigueLead (PIX e boleto).</p>
+        <a class="btn" href="../metodologia/?n=ecommerce">Conheça a Blindagem de Atenção</a>
       </div>
       <ul class="prob-list reveal">
         <li><svg class="x"><use href="#i-x"/></svg><div><b>E-mail</b><span>Vai para o spam.</span></div></li>
@@ -833,6 +858,7 @@
           <button type="button" class="chan reveal" data-ch="5" role="tab" aria-selected="false"><span class="k">06</span><span><span class="ct">Número digital</span><span class="cp">O número da sua operação na nuvem, pronto pra ligar e receber ligações sem depender de chip ou aparelho.</span></span><svg class="cv" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
         </div>
         <p class="chan-note reveal"><b>Se o seu número de WhatsApp cair, a ligação e o SMS continuam chegando sem banimento e sem bloqueios.</b> Infraestrutura própria, homologada pela ANATEL, com escala de +20 milhões de disparos num único dia.</p>
+        <a class="chan-more reveal" href="../produtos/">Clique e veja como cada canal funciona<svg aria-hidden="true"><use href="#i-arrow"/></svg><small>por que usar, como usar e as regras</small></a>
       </div>
     </div>
 
@@ -938,8 +964,8 @@
         <p>Infraestrutura de mensageria. Feita para quem não pode falhar.</p>
         <span class="foot-badge">Homologada pela ANATEL</span>
       </div>
-      <div><h4>Produto</h4><a href="#infraestrutura">Ligação gravada</a><a href="#infraestrutura">SMS</a><a href="#infraestrutura">SMS Flash</a><a href="#infraestrutura">RCS</a><a href="#infraestrutura">Ligação com IA</a><a href="#infraestrutura">Número digital</a></div>
-      <div><h4>Empresa</h4><a href="#metodologia">Blindagem de Atenção</a><a href="#como-usar">Como usar</a><a href="#casos">Casos</a></div>
+      <div><h4>Produto</h4><a href="../produtos/">Ligação gravada</a><a href="../produtos/">SMS</a><a href="../produtos/">SMS Flash</a><a href="../produtos/">RCS</a><a href="../produtos/">Ligação com IA</a><a href="../produtos/">Número digital</a></div>
+      <div><h4>Empresa</h4><a href="../metodologia/?n=ecommerce">Blindagem de Atenção</a><a href="#como-usar">Como usar</a><a href="../clientes/">Clientes</a></div>
       <div><h4>Falar com a gente</h4><a href="#contato" data-goform>Contato</a><a href="https://liguelead.com.br/termos-de-uso/" target="_blank" rel="noopener">Termos de uso</a><a href="https://liguelead.com.br/politica-privacidade/" target="_blank" rel="noopener">Política de privacidade</a></div>
     </div>
     <div class="foot-top"><span>© 2026 LigueLead. Todos os direitos reservados.</span><span>CNPJ 40.288.544/0001-15</span></div>

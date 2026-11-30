@@ -723,6 +723,15 @@
   .top .logo img{width:auto;max-width:none}
   @media(max-width:1240px) and (min-width:901px){.top-nav{gap:16px;font-size:14.5px}.top .wrap{gap:14px}.top .btn-sm{padding:11px 14px;font-size:13.5px}.top-nav .nav-login{padding:9px 12px;font-size:13.5px;margin-left:2px}}
   @media(max-width:1140px) and (min-width:901px){.top .wrap>.btn-sm{display:none}}
+  /* metodologia por nicho */
+  .bl-sel{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+  .bl-sel span{font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--on-black-muted);margin-right:4px}
+  .bl-sel button{font-family:inherit;font-size:14px;font-weight:500;line-height:1;color:var(--on-black);background:none;border:1px solid var(--black-line);border-radius:99px;padding:9px 14px;cursor:pointer;transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
+  .bl-sel button:hover{border-color:var(--teal)}
+  .bl-sel button.on{background:var(--teal);border-color:var(--teal);color:var(--black);font-weight:700}
+  .bl-83>b{white-space:nowrap}
+  .bl-83 .bl-src{font-size:12.5px;line-height:1.4;opacity:.8}
+  @media(max-width:640px){.bl-sel button{padding:8px 11px;font-size:13px}.bl-83>b{font-size:60px}}
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
@@ -774,13 +783,17 @@
     <div class="bl-hero-g">
       <div class="bl-hero-c">
         <span class="label dark"><svg><use href="#i-check"/></svg>Metodologia proprietária</span>
-        <h1>Blindagem de Atenção: <b>a metodologia que protege seu lançamento</b> <span class="t">do esquecimento.</span></h1>
+        <h1 id="blH1">Blindagem de Atenção: <b>a metodologia que protege seu lançamento</b> <span class="t">do esquecimento.</span></h1>
+        <div class="bl-sel" id="blSel" role="tablist" aria-label="Ver a metodologia para">
+          <span>Ver para</span>
+          <button type="button" data-n="info" class="on">Lançamentos</button><button type="button" data-n="dr">Direct Response</button><button type="button" data-n="ecommerce">E-commerce</button><button type="button" data-n="empresas">Empresas</button><button type="button" data-n="enterprise">Enterprise</button>
+        </div>
         <div class="bl-cta">
           <a class="btn" href="../contato/" data-goform>Fale com um especialista</a>
           <a class="link-arrow" href="../clientes/">Veja em um caso real<svg><use href="#i-arrow"/></svg></a>
         </div>
       </div>
-      <div class="bl-83">
+      <div class="bl-83" id="bl83">
         <b>83%</b>
         <p><strong>dos seus leads esquecem do seu lançamento antes dele acontecer.</strong> Não por desinteresse. Por excesso de estímulo. E-mails soterrados, stories que passam, anúncios que competem com milhares de outros.</p>
         <p>A Blindagem de Atenção é a metodologia da LigueLead para garantir que sua comunicação rompa essa barreira. Não com mais conteúdo, mas com canais que o lead não consegue ignorar.</p>
@@ -798,7 +811,7 @@
     <div class="bl-pil">
       <article class="card reveal"><span class="k">01</span><h3>Romper</h3><p class="s">Canais que cortam o ruído.</p><p>Ligação no celular. SMS na tela. Não competir no mesmo ambiente saturado onde seu lead já ignora dez outras marcas.</p></article>
       <article class="card reveal"><span class="k">02</span><h3>Sequenciar</h3><p class="s">Combinar canais em fluxos que reforçam a mensagem.</p><p>Ligação + SMS + Flash em momentos estratégicos do funil. Cada canal com um papel, não como substituto do outro.</p></article>
-      <article class="card reveal"><span class="k">03</span><h3>Medir</h3><p class="s">Dados para decisão em tempo real, não pós-lançamento.</p><p>Saber exatamente quem atendeu, quem ouviu até o final, quem clicou. Ajustar a operação no meio do lançamento, não na retrospectiva.</p></article>
+      <article class="card reveal" id="blMedir"><span class="k">03</span><h3>Medir</h3><p class="s">Dados para decisão em tempo real, não pós-lançamento.</p><p>Saber exatamente quem atendeu, quem ouviu até o final, quem clicou. Ajustar a operação no meio do lançamento, não na retrospectiva.</p></article>
     </div>
   </div>
 </section>
@@ -807,10 +820,10 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="label dark"><svg><use href="#i-check"/></svg>Blindagem em ação</span>
-      <h2 class="h2">Um lançamento típico, <span class="t">blindado do D-7 ao D+3.</span></h2>
-      <p class="lead">Cada canal entra em um momento específico. Juntos, formam uma blindagem que cobre as janelas em que o lead costuma "escapar". Da inscrição até o fechamento do carrinho.</p>
+      <h2 class="h2" id="blAcaoH">Um lançamento típico, <span class="t">blindado do D-7 ao D+3.</span></h2>
+      <p class="lead" id="blAcaoP">Cada canal entra em um momento específico. Juntos, formam uma blindagem que cobre as janelas em que o lead costuma "escapar". Da inscrição até o fechamento do carrinho.</p>
     </div>
-    <ol class="bl-line">
+    <ol class="bl-line" id="blLine">
       <li class="reveal"><span class="d">D-7</span><div class="c"><span class="ch">SMS Shortcode</span><h3>Lembrete de inscrição</h3><p>Aquece a base e confirma que o lead ainda está vivo na lista.</p></div></li>
       <li class="reveal"><span class="d">D-3</span><div class="c"><span class="ch">Ligação Gravada</span><h3>Convite pessoal para a live</h3><p>Eleva a percepção de importância do evento. +80% de atendimento.</p></div></li>
       <li class="reveal"><span class="d">D-1</span><div class="c"><span class="ch">SMS Flash</span><h3>Lembrete de véspera</h3><p>Aparece sobre a tela de bloqueio. Impossível ignorar.</p></div></li>
@@ -818,7 +831,7 @@
       <li class="reveal"><span class="d">D+1</span><div class="c"><span class="ch">SMS Shortcode</span><h3>Link de checkout</h3><p>Para o lead que engajou e ainda não comprou. Link direto pro pagamento.</p></div></li>
       <li class="reveal"><span class="d">D+3</span><div class="c"><span class="ch">SMS Flash</span><h3>Último dia</h3><p>Recuperação final. Último gatilho antes do carrinho fechar.</p></div></li>
     </ol>
-    <p class="bl-d0 reveal"><b>O momento D0 é o crítico.</b> É onde 30-40% do resultado do lançamento se decide. Aqui a ligação gravada tem prioridade, é o único canal em que você tem 100% de visibilidade de quem atendeu em tempo real.</p>
+    <p class="bl-d0 reveal" id="blD0"><b>O momento D0 é o crítico.</b> É onde 30-40% do resultado do lançamento se decide. Aqui a ligação gravada tem prioridade, é o único canal em que você tem 100% de visibilidade de quem atendeu em tempo real.</p>
   </div>
 </section>
 
@@ -826,14 +839,14 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="label"><svg><use href="#i-check"/></svg>Resultados típicos</span>
-      <h2 class="h2">O que os clientes que adotam a Blindagem <b>costumam ver.</b></h2>
+      <h2 class="h2" id="blResH">O que os clientes que adotam a Blindagem <b>costumam ver.</b></h2>
     </div>
-    <div class="bl-res">
+    <div class="bl-res" id="blRes">
       <div class="reveal"><b>35%</b><p>aumento médio na audiência de lives</p></div>
       <div class="reveal"><b>6 dígitos</b><p>recuperação de vendas por lançamento</p></div>
       <div class="reveal"><b>3,8x</b><p>custo por lead reativado vs. remarketing pago</p></div>
     </div>
-    <p class="bl-obs reveal">Médias observadas entre clientes ativos da LigueLead em lançamentos de produtos digitais entre 2023 e 2025. Resultados variam por nicho, qualidade de base e preço.</p>
+    <p class="bl-obs reveal" id="blObs">Médias observadas entre clientes ativos da LigueLead em lançamentos de produtos digitais entre 2023 e 2025. Resultados variam por nicho, qualidade de base e preço.</p>
   </div>
 </section>
 
@@ -842,8 +855,8 @@
 <section class="sec closing">
   <div class="wrap">
     <span class="bn-band reveal" style="margin-bottom:22px">Próximo passo</span>
-    <h2 class="h2 reveal">Blinde o seu <span class="t">próximo lançamento.</span></h2>
-    <p class="lead reveal">Fale com nosso time comercial e montamos junto o plano de blindagem para o seu modelo.</p>
+    <h2 class="h2 reveal" id="blFimH">Blinde o seu <span class="t">próximo lançamento.</span></h2>
+    <p class="lead reveal" id="blFimP">Fale com nosso time comercial e montamos junto o plano de blindagem para o seu modelo.</p>
     <div class="bl-cta center reveal">
       <a class="btn" href="../contato/" data-goform>Fale com comercial</a>
       <a class="link-arrow" href="../clientes/">Ver casos reais<svg><use href="#i-arrow"/></svg></a>
@@ -1148,6 +1161,24 @@ document.documentElement.className='js';
     function onBp(){place();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)play();else stop();}
     if(mq.addEventListener)mq.addEventListener('change',onBp);else if(mq.addListener)mq.addListener(onBp);
     onBp();
+  })();
+
+  /* ===== metodologia: versão por nicho (a padrão é a de lançamentos) ===== */
+  (function(){
+    var sel=document.getElementById('blSel');if(!sel)return;
+    var V={"dr": {"h1": "Blindagem de Atenção: <b>a metodologia que protege a sua venda</b> <span class=\"t\">do abandono no checkout.</span>", "b83": "<b>1 em 2</b><p><strong>checkouts iniciados termina sem pagamento.</strong> Não por falta de interesse. O comprador se distrai, o PIX expira, o cartão recusa, o boleto vence. E o e-mail de recuperação chega tarde ou cai no spam.</p><p>A Blindagem de Atenção é a metodologia da LigueLead para garantir que sua comunicação rompa essa barreira. Não com mais conteúdo, mas com canais que o seu cliente não consegue ignorar.</p><p class=\"bl-src\">Referência: média de conclusão de checkout no e-commerce (Shopify e Bold Commerce).</p>", "medir": "<span class=\"k\">03</span><h3>Medir</h3><p class=\"s\">Dados para decisão em tempo real, não no fechamento do mês.</p><p>Saber exatamente quem atendeu, quem ouviu até o final, quem clicou. Ajustar a operação no meio da campanha, não na retrospectiva.</p>", "acaoH": "Uma venda típica, <span class=\"t\">blindada do checkout ao pós-compra.</span>", "acaoP": "Cada canal entra em um momento específico. Juntos, formam uma blindagem que cobre as janelas em que o comprador costuma \"escapar\". Do PIX gerado até a recompra.", "linha": "<li class=\"d0\"><span class=\"d\">2 min</span><div class=\"c\"><span class=\"ch\">SMS Shortcode</span><h3>PIX ou boleto gerado</h3><p>O link de pagamento chega enquanto o comprador ainda está com o celular na mão.</p></div></li><li><span class=\"d\">5 min</span><div class=\"c\"><span class=\"ch\">Ligação Gravada</span><h3>A voz do especialista</h3><p>Lembra do pedido e avisa que o link acabou de chegar por SMS.</p></div></li><li><span class=\"d\">1 h</span><div class=\"c\"><span class=\"ch\">SMS Flash</span><h3>Pedido reservado</h3><p>Abre por cima da tela. Impossível ignorar.</p></div></li><li><span class=\"d\">Recusa</span><div class=\"c\"><span class=\"ch\">Ligação Gravada</span><h3>Cartão recusado</h3><p>Liga na hora e manda por SMS outra forma de pagar.</p></div></li><li><span class=\"d\">D+1</span><div class=\"c\"><span class=\"ch\">SMS Shortcode</span><h3>Último lembrete</h3><p>Para quem engajou e ainda não pagou. Link direto pro checkout.</p></div></li><li><span class=\"d\">D+7</span><div class=\"c\"><span class=\"ch\">Ligação Gravada</span><h3>Pós-compra</h3><p>Agradece a compra e abre a próxima oferta.</p></div></li>", "d0": "<b>Os primeiros 3 minutos são o momento crítico.</b> Se o lead gera um PIX ou boleto e não paga em 3 minutos, a chance de vender pra ele cai mais de 80%. Por isso a régua começa em 2 minutos.", "resH": "Os números <b>por trás da Blindagem.</b>", "res": "<div><b>+80%</b><p>é quanto cai a chance de vender quando o PIX ou boleto não é pago em 3 minutos</p></div><div><b>1,95%</b><p>de conversão de quem atendeu a ligação, contra 1,04% de quem não atendeu</p></div><div><b>R$ 5 → R$ 1</b><p>foi a queda no custo de reativar um lead, com SMS Flash, ligação com interação e SMS</p></div>", "obs": "Dados de clientes da LigueLead (VK Metrics e Cadu Neiva) e do material da LigueLead. Resultados variam por oferta, público e preço.", "fimH": "Blinde o seu <span class=\"t\">próximo checkout.</span>", "fimP": "Fale com nosso time comercial e montamos junto o plano de blindagem para a sua operação."}, "ecommerce": {"h1": "Blindagem de Atenção: <b>a metodologia que protege o seu pedido</b> <span class=\"t\">do carrinho abandonado.</span>", "b83": "<b>82%</b><p><strong>dos carrinhos são abandonados no e-commerce brasileiro.</strong> Não por falta de interesse. O cliente escolhe, põe no carrinho e se distrai. O e-mail de carrinho abandonado vai pro spam e o remarketing cobra de novo por alguém que já era seu.</p><p>A Blindagem de Atenção é a metodologia da LigueLead para garantir que sua comunicação rompa essa barreira. Não com mais conteúdo, mas com canais que o seu cliente não consegue ignorar.</p><p class=\"bl-src\">Fonte: E-commerce Radar. A média global é de 70% (Baymard Institute).</p>", "medir": "<span class=\"k\">03</span><h3>Medir</h3><p class=\"s\">Dados para decisão em tempo real, não no fechamento do mês.</p><p>Saber exatamente quem atendeu, quem ouviu até o final, quem clicou. Ajustar a operação no meio da campanha, não na retrospectiva.</p>", "acaoH": "Um pedido típico, <span class=\"t\">blindado do carrinho à recompra.</span>", "acaoP": "Cada canal entra em um momento específico. Juntos, formam uma blindagem que cobre as janelas em que o cliente costuma \"escapar\". Do carrinho abandonado até a próxima compra.", "linha": "<li class=\"d0\"><span class=\"d\">2 min</span><div class=\"c\"><span class=\"ch\">SMS Shortcode</span><h3>PIX ou boleto gerado</h3><p>O link de pagamento chega enquanto o cliente ainda está com o celular na mão.</p></div></li><li><span class=\"d\">30 min</span><div class=\"c\"><span class=\"ch\">Ligação Gravada</span><h3>Carrinho abandonado</h3><p>A loja liga lembrando do carrinho e manda o link por SMS.</p></div></li><li><span class=\"d\">1 h</span><div class=\"c\"><span class=\"ch\">SMS Flash</span><h3>Pedido reservado</h3><p>Abre por cima da tela. Impossível ignorar.</p></div></li><li><span class=\"d\">Envio</span><div class=\"c\"><span class=\"ch\">SMS Shortcode</span><h3>Pedido a caminho</h3><p>Status do envio direto no celular, sem o cliente precisar procurar.</p></div></li><li><span class=\"d\">D+7</span><div class=\"c\"><span class=\"ch\">Ligação Gravada</span><h3>Agradecimento</h3><p>A loja agradece a compra e manda um cupom por SMS.</p></div></li><li><span class=\"d\">D+30</span><div class=\"c\"><span class=\"ch\">SMS Shortcode</span><h3>Recompra</h3><p>Oferta pra quem já comprou, com link direto pro produto.</p></div></li>", "d0": "<b>Os primeiros 3 minutos são o momento crítico.</b> Se o cliente gera um PIX ou boleto e não paga em 3 minutos, a chance de receber cai mais de 80%. Por isso a régua começa em 2 minutos.", "resH": "Os números <b>por trás da Blindagem.</b>", "res": "<div><b>82%</b><p>dos carrinhos são abandonados no e-commerce brasileiro</p></div><div><b>+80%</b><p>é quanto cai a chance de receber quando o PIX ou boleto não é pago em 3 minutos</p></div><div><b>1,95%</b><p>de conversão de quem atendeu a ligação, contra 1,04% de quem não atendeu</p></div>", "obs": "Fontes: E-commerce Radar, material da LigueLead e VK Metrics. Resultados variam por loja, público e ticket.", "fimH": "Blinde o seu <span class=\"t\">próximo pedido.</span>", "fimP": "Fale com nosso time comercial e montamos junto o plano de blindagem para a sua loja."}, "empresas": {"h1": "Blindagem de Atenção: <b>a metodologia que protege o seu negócio</b> <span class=\"t\">do esquecimento.</span>", "b83": "<b>+31%</b><p><strong>de faturamento numa rede de franquias, só lembrando o cliente na hora certa.</strong> O cliente não foi embora. Ele só esqueceu de você. Não é falta de interesse, é excesso de estímulo: o post não aparece, o e-mail vai pro spam, o WhatsApp bloqueia.</p><p>A Blindagem de Atenção é a metodologia da LigueLead para garantir que sua comunicação rompa essa barreira. Não com mais conteúdo, mas com canais que o seu cliente não consegue ignorar.</p><p class=\"bl-src\">Caso: rede de franquias de gás, Nordeste.</p>", "medir": "<span class=\"k\">03</span><h3>Medir</h3><p class=\"s\">Dados para decisão em tempo real, não no fechamento do mês.</p><p>Saber exatamente quem atendeu, quem ouviu até o final, quem clicou. Ajustar a operação no meio da ação, não na retrospectiva.</p>", "acaoH": "Um cliente típico, <span class=\"t\">blindado da primeira compra à recompra.</span>", "acaoP": "Cada canal entra em um momento específico. Juntos, formam uma blindagem que cobre as janelas em que o cliente costuma \"escapar\". Da primeira compra até ele voltar.", "linha": "<li><span class=\"d\">Compra</span><div class=\"c\"><span class=\"ch\">Ligação Gravada</span><h3>Agradecimento</h3><p>A empresa liga agradecendo. O cliente se sente lembrado.</p></div></li><li><span class=\"d\">D+7</span><div class=\"c\"><span class=\"ch\">SMS Shortcode</span><h3>Cupom pra voltar</h3><p>Um motivo pra comprar de novo, com link direto.</p></div></li><li class=\"d0\"><span class=\"d\">Sexta</span><div class=\"c\"><span class=\"ch\">Ligação Gravada</span><h3>Lembrete de fim de semana</h3><p>Chega antes de o cliente precisar e ficar sem o produto.</p></div></li><li><span class=\"d\">Segunda</span><div class=\"c\"><span class=\"ch\">SMS Shortcode</span><h3>Reforço da semana</h3><p>Repete o lembrete pra quem não comprou na sexta.</p></div></li><li><span class=\"d\">Vencimento</span><div class=\"c\"><span class=\"ch\">SMS Shortcode</span><h3>Lembrete de cobrança</h3><p>Avisa antes de vencer, com o link de pagamento.</p></div></li><li><span class=\"d\">D+60</span><div class=\"c\"><span class=\"ch\">SMS Flash</span><h3>Reativação</h3><p>Pra quem sumiu. Abre por cima da tela.</p></div></li>", "d0": "<b>Lembrar na hora certa é o que vende.</b> Uma rede de franquias de gás do Nordeste aumentou o faturamento em 31% com lembretes de ligação e SMS na sexta e na segunda.", "resH": "Os números <b>por trás da Blindagem.</b>", "res": "<div><b>+31%</b><p>de faturamento com lembretes de ligação e SMS na sexta e na segunda</p></div><div><b>R$ 64.993</b><p>no mesmo dia, reativando 1.000 ex-clientes com uma ligação e um SMS. Investimento de R$ 310</p></div><div><b>Todo dia</b><p>uma loja liga agradecendo cada compra e manda um cupom por SMS</p></div>", "obs": "Casos de clientes da LigueLead: rede de franquias de gás, Jarmas Viter e loja de varejo. Resultados variam por segmento e base.", "fimH": "Blinde a sua <span class=\"t\">carteira de clientes.</span>", "fimP": "Fale com nosso time comercial e montamos junto o plano de blindagem para o seu negócio."}, "enterprise": {"h1": "Blindagem de Atenção: <b>a metodologia que protege a sua comunicação</b> <span class=\"t\">da falha em escala.</span>", "b83": "<b>85%</b><p><strong>da lista alcançada em minutos. Não em horas, não no dia seguinte.</strong> Quando a base é grande, qualquer falha aparece: mensagem que não chega, canal que bloqueia, fornecedor que cai no dia do pico.</p><p>A Blindagem de Atenção é a metodologia da LigueLead para garantir que sua comunicação rompa essa barreira. Não com mais conteúdo, mas com canais que o seu cliente não consegue ignorar.</p>", "medir": "<span class=\"k\">03</span><h3>Medir</h3><p class=\"s\">Dados para decisão em tempo real, não no relatório do mês.</p><p>Saber exatamente quem atendeu, quem ouviu até o final, quem clicou. Ajustar a operação enquanto ela acontece, não na retrospectiva.</p>", "acaoH": "Uma jornada típica, <span class=\"t\">blindada do aviso à cobrança.</span>", "acaoP": "Cada canal entra em um momento específico. Juntos, formam uma blindagem que cobre as janelas em que o cliente costuma \"escapar\". Do primeiro aviso até a regularização.", "linha": "<li><span class=\"d\">D-5</span><div class=\"c\"><span class=\"ch\">SMS Shortcode</span><h3>Lembrete de vencimento</h3><p>Avisa antes, com o link da segunda via.</p></div></li><li class=\"d0\"><span class=\"d\">D0</span><div class=\"c\"><span class=\"ch\">Ligação Gravada</span><h3>Dia do vencimento</h3><p>A ligação lembra do prazo e o SMS leva o link.</p></div></li><li><span class=\"d\">D+3</span><div class=\"c\"><span class=\"ch\">Ligação Gravada</span><h3>Cobrança</h3><p>Novas tentativas automáticas pra quem não atendeu.</p></div></li><li><span class=\"d\">Aviso</span><div class=\"c\"><span class=\"ch\">SMS Flash</span><h3>Comunicado urgente</h3><p>Abre por cima da tela de toda a base.</p></div></li><li><span class=\"d\">Promo</span><div class=\"c\"><span class=\"ch\">RCS</span><h3>Oferta com a sua marca</h3><p>Mensagem com marca verificada, imagem e botão.</p></div></li><li><span class=\"d\">D+30</span><div class=\"c\"><span class=\"ch\">SMS Shortcode</span><h3>Relacionamento</h3><p>Mantém a base ativa entre uma ação e outra.</p></div></li>", "d0": "<b>O pico é o momento crítico.</b> A mesma infraestrutura que atende a sua operação já realizou 18 milhões de ligações num único dia.", "resH": "Os números <b>por trás da Blindagem.</b>", "res": "<div><b>18 mi</b><p>de ligações realizadas num único dia</p></div><div><b>85%</b><p>da lista alcançada em minutos</p></div><div><b>5 min</b><p>é o tempo de resposta do suporte humano, 7 dias por semana</p></div>", "obs": "Dados de operação da LigueLead.", "fimH": "Blinde a sua <span class=\"t\">operação.</span>", "fimP": "Fale com nosso time comercial e montamos junto o plano de blindagem para a sua operação."}};
+    var MAP={h1:'blH1',b83:'bl83',medir:'blMedir',acaoH:'blAcaoH',acaoP:'blAcaoP',linha:'blLine',d0:'blD0',resH:'blResH',res:'blRes',obs:'blObs',fimH:'blFimH',fimP:'blFimP'};
+    var orig={},k;for(k in MAP){var e=document.getElementById(MAP[k]);if(e)orig[k]=e.innerHTML;}
+    var bts=[].slice.call(sel.querySelectorAll('button'));
+    function show(n,push){
+      var d=V[n]||orig;if(!V[n])n='info';
+      for(var k in MAP){var e=document.getElementById(MAP[k]);if(e&&d[k]!=null)e.innerHTML=d[k];}
+      bts.forEach(function(b){var on=b.getAttribute('data-n')===n;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
+      [].forEach.call(document.querySelectorAll('.bl-hero .reveal,.bl-acao .reveal'),function(x){x.classList.add('in');});
+      if(push&&history.replaceState)history.replaceState(null,'',n==='info'?location.pathname:location.pathname+'?n='+n);
+    }
+    bts.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-n'),true);});});
+    var m=/[?&]n=([a-z]+)/.exec(location.search);if(m&&V[m[1]])show(m[1],false);
   })();
 
   /* ===== clientes (foto + nome) ===== */
