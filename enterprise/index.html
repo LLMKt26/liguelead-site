@@ -700,6 +700,23 @@
     .qs-emp ul{grid-template-columns:repeat(4,1fr);gap:16px 8px}
     .qs-emp img{width:64px;height:64px}
   }
+  /* trava lateral e aviso dos canais */
+  html,body{max-width:100%;overflow-x:clip}
+  .alc4-g li{min-width:0;overflow:hidden}
+  .chan{grid-template-columns:44px minmax(0,1fr) auto}
+  .cvw{display:inline-flex;align-items:center;gap:8px;align-self:start;margin-top:5px}
+  .cvw em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--teal-ink);white-space:nowrap}
+  .cvw em i{font-style:normal}
+  .chan.on .cvw em{display:none}
+  .chan .cv{margin-top:0}
+  @media(max-width:640px){
+    .alc4-g b{font-size:min(13px,calc((100vw - 58px) / 24.7))}
+    .chan{grid-template-columns:30px minmax(0,1fr) auto}
+    .cvw{gap:5px}
+    .cvw em{font-size:12px}
+    .cvw em i{display:none}
+  }
+  @media(max-width:350px){.chan .ct{font-size:16.5px}.cvw em{font-size:11px}}
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
@@ -893,12 +910,12 @@
         </div>
         <p class="chan-hint reveal"><svg aria-hidden="true"><use href="#i-tap"/></svg>Toque em cada canal pra ver como ele chega no celular</p>
         <div class="chan-list" role="tablist" aria-label="Canais e produtos">
-          <button type="button" class="chan on reveal" data-ch="0" role="tab" aria-selected="true"><span class="k">01</span><span><span class="ct">Ligação gravada</span><span class="cp">A sua voz tocando no celular do cliente. Mais de 80% das ligações são atendidas e mais de 60% são ouvidas até o final.</span></span><svg class="cv" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
-          <button type="button" class="chan reveal" data-ch="1" role="tab" aria-selected="false"><span class="k">02</span><span><span class="ct">SMS Flash</span><span class="cp">A mensagem abre por cima de tudo na tela. Seu cliente não tem como não ver.</span></span><svg class="cv" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
-          <button type="button" class="chan reveal" data-ch="2" role="tab" aria-selected="false"><span class="k">03</span><span><span class="ct">SMS</span><span class="cp">Mensagem curta, link clicável e entrega instantânea. Custo por impacto menor que qualquer canal de remarketing.</span></span><svg class="cv" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
-          <button type="button" class="chan reveal" data-ch="3" role="tab" aria-selected="false"><span class="k">04</span><span><span class="ct">RCS</span><span class="cp">A mensagem com a sua marca, imagem e botão, direto no aplicativo de mensagens do celular.</span></span><svg class="cv" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
-          <button type="button" class="chan reveal" data-ch="4" role="tab" aria-selected="false"><span class="k">05</span><span><span class="ct">Ligação com IA</span><span class="cp">Uma conversa de verdade no telefone, conduzida por inteligência artificial, pra falar com a sua base sem depender de fila de atendimento.</span></span><svg class="cv" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
-          <button type="button" class="chan reveal" data-ch="5" role="tab" aria-selected="false"><span class="k">06</span><span><span class="ct">Número digital</span><span class="cp">O número da sua operação na nuvem, pronto pra ligar e receber ligações sem depender de chip ou aparelho.</span></span><svg class="cv" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+          <button type="button" class="chan on reveal" data-ch="0" role="tab" aria-selected="true"><span class="k">01</span><span><span class="ct">Ligação gravada</span><span class="cp">A sua voz tocando no celular do cliente. Mais de 80% das ligações são atendidas e mais de 60% são ouvidas até o final.</span></span><span class="cvw"><em><i>toque para </i>ver detalhes</em><svg class="cv" aria-hidden="true"><use href="#i-chev-d"/></svg></span></button>
+          <button type="button" class="chan reveal" data-ch="1" role="tab" aria-selected="false"><span class="k">02</span><span><span class="ct">SMS Flash</span><span class="cp">A mensagem abre por cima de tudo na tela. Seu cliente não tem como não ver.</span></span><span class="cvw"><em><i>toque para </i>ver detalhes</em><svg class="cv" aria-hidden="true"><use href="#i-chev-d"/></svg></span></button>
+          <button type="button" class="chan reveal" data-ch="2" role="tab" aria-selected="false"><span class="k">03</span><span><span class="ct">SMS</span><span class="cp">Mensagem curta, link clicável e entrega instantânea. Custo por impacto menor que qualquer canal de remarketing.</span></span><span class="cvw"><em><i>toque para </i>ver detalhes</em><svg class="cv" aria-hidden="true"><use href="#i-chev-d"/></svg></span></button>
+          <button type="button" class="chan reveal" data-ch="3" role="tab" aria-selected="false"><span class="k">04</span><span><span class="ct">RCS</span><span class="cp">A mensagem com a sua marca, imagem e botão, direto no aplicativo de mensagens do celular.</span></span><span class="cvw"><em><i>toque para </i>ver detalhes</em><svg class="cv" aria-hidden="true"><use href="#i-chev-d"/></svg></span></button>
+          <button type="button" class="chan reveal" data-ch="4" role="tab" aria-selected="false"><span class="k">05</span><span><span class="ct">Ligação com IA</span><span class="cp">Uma conversa de verdade no telefone, conduzida por inteligência artificial, pra falar com a sua base sem depender de fila de atendimento.</span></span><span class="cvw"><em><i>toque para </i>ver detalhes</em><svg class="cv" aria-hidden="true"><use href="#i-chev-d"/></svg></span></button>
+          <button type="button" class="chan reveal" data-ch="5" role="tab" aria-selected="false"><span class="k">06</span><span><span class="ct">Número digital</span><span class="cp">O número da sua operação na nuvem, pronto pra ligar e receber ligações sem depender de chip ou aparelho.</span></span><span class="cvw"><em><i>toque para </i>ver detalhes</em><svg class="cv" aria-hidden="true"><use href="#i-chev-d"/></svg></span></button>
         </div>
         <p class="chan-note reveal"><b>Se o seu número de WhatsApp cair, a ligação e o SMS continuam chegando sem banimento e sem bloqueios.</b> Infraestrutura própria, homologada pela ANATEL, com escala de +20 milhões de disparos num único dia.</p>
         <a class="chan-more reveal" href="../produtos/">Clique e veja como cada canal funciona<svg aria-hidden="true"><use href="#i-arrow"/></svg><small>por que usar, como usar e as regras</small></a>
