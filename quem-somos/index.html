@@ -867,7 +867,9 @@
   .qs-ch{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   .qs-ch .card{display:flex;flex-direction:column;padding:26px 22px 24px;border:1px solid var(--line);box-shadow:none;background:var(--bg);transition:border-color .3s var(--ease),transform .3s var(--ease)}
   .qs-ch .card:hover{border-color:var(--teal);transform:translateY(-3px)}
-  .qs-ch .k{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:var(--black);color:var(--teal);font-size:15px;font-weight:700}
+  .qs-ch .ctop{display:flex;align-items:center;justify-content:space-between}
+  .qs-ch .ic{width:60px;height:60px;border-radius:16px;box-shadow:0 10px 22px -12px rgba(38,38,85,.45)}
+  .qs-ch .k{font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
   .qs-ch h3{font-size:22px;font-weight:700;color:var(--navy);margin:16px 0 6px;letter-spacing:-.01em}
   .qs-ch .s{font-size:16px;font-weight:700;color:var(--teal-ink);line-height:1.35;margin-bottom:10px}
   .qs-ch p{font-size:15.5px;line-height:1.48;color:var(--text)}
@@ -1022,10 +1024,10 @@
       <div><div class="n num">97<span class="t">%</span></div><p>de satisfação</p></div>
     </div>
     <div class="qs-ch">
-      <a class="card reveal" href="../produtos/#ligacao"><span class="k">01</span><h3>Ligação Gravada</h3><p class="s">O canal com maior taxa de engajamento.</p><p>+80% de atendimento. +60% ouvem até o final. Bina inteligente, detecção de caixa postal, pague só por ligação atendida.</p><span class="pd-more">Conhecer o canal<svg><use href="#i-arrow"/></svg></span></a>
-      <a class="card reveal" href="../produtos/#sms"><span class="k">02</span><h3>SMS Shortcode</h3><p class="s">Sua mensagem no bolso do lead em segundos.</p><p>Envio massivo com link clicável, variáveis personalizadas e encurtador com rastreio de cliques. Custo por impacto imbatível.</p><span class="pd-more">Conhecer o canal<svg><use href="#i-arrow"/></svg></span></a>
-      <a class="card reveal" href="../produtos/#flash"><span class="k">03</span><h3>SMS Flash</h3><p class="s">A mensagem que trava a tela.</p><p>Sobreposição total. Para comunicações de máxima urgência onde atenção imediata é inegociável.</p><span class="pd-more">Conhecer o canal<svg><use href="#i-arrow"/></svg></span></a>
-      <a class="card reveal" href="../produtos/#flow"><span class="k">04</span><h3>LigueLead Flow</h3><p class="s">Automação que orquestra todos os canais.</p><p>Motor de automação que combina voz + SMS em fluxos sequenciais com condições, delays inteligentes, tags e integrações.</p><span class="pd-more">Conhecer o canal<svg><use href="#i-arrow"/></svg></span></a>
+      <a class="card reveal" href="../produtos/#ligacao"><div class="ctop"><img class="ic" src="../assets/ic/icon-voz.webp" alt="" width="72" height="72" loading="lazy"><span class="k">01</span></div><h3>Ligação Gravada</h3><p class="s">O canal com maior taxa de engajamento.</p><p>+80% de atendimento. +60% ouvem até o final. Bina inteligente, detecção de caixa postal, pague só por ligação atendida.</p><span class="pd-more">Conhecer o canal<svg><use href="#i-arrow"/></svg></span></a>
+      <a class="card reveal" href="../produtos/#sms"><div class="ctop"><img class="ic" src="../assets/ic/icon-sms.webp" alt="" width="72" height="72" loading="lazy"><span class="k">02</span></div><h3>SMS Shortcode</h3><p class="s">Sua mensagem no bolso do lead em segundos.</p><p>Envio massivo com link clicável, variáveis personalizadas e encurtador com rastreio de cliques. Custo por impacto imbatível.</p><span class="pd-more">Conhecer o canal<svg><use href="#i-arrow"/></svg></span></a>
+      <a class="card reveal" href="../produtos/#flash"><div class="ctop"><img class="ic" src="../assets/ic/icon-flash.webp" alt="" width="72" height="72" loading="lazy"><span class="k">03</span></div><h3>SMS Flash</h3><p class="s">A mensagem que trava a tela.</p><p>Sobreposição total. Para comunicações de máxima urgência onde atenção imediata é inegociável.</p><span class="pd-more">Conhecer o canal<svg><use href="#i-arrow"/></svg></span></a>
+      <a class="card reveal" href="../produtos/#flow"><div class="ctop"><img class="ic" src="../assets/ic/icon-flow.webp" alt="" width="72" height="72" loading="lazy"><span class="k">04</span></div><h3>LigueLead Flow</h3><p class="s">Automação que orquestra todos os canais.</p><p>Motor de automação que combina voz + SMS em fluxos sequenciais com condições, delays inteligentes, tags e integrações.</p><span class="pd-more">Conhecer o canal<svg><use href="#i-arrow"/></svg></span></a>
     </div>
   </div>
 </section>
