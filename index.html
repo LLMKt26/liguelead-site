@@ -756,20 +756,8 @@
     .cvw em i{display:none}
   }
   @media(max-width:350px){.chan .ct{font-size:16.5px}.cvw em{font-size:11px}}
-  /* blindagem v3 */
-  .shield-g{grid-template-columns:1fr 420px;gap:56px}
-  .bl-stage{position:relative;flex:none;width:100%;max-width:420px;aspect-ratio:1 / 1.04;margin:0 auto;padding:0;background:var(--black)}
-  .bl-r{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);border:1.5px solid rgba(27,204,174,.35);background:none}
-  .bl-r.r3{width:92%;aspect-ratio:1;border-color:rgba(27,204,174,.22);border-style:dashed}
-  .bl-r.r2{width:72%;aspect-ratio:1;border-color:rgba(27,204,174,.45)}
-  .bl-r.r1{width:52%;aspect-ratio:1;border-color:var(--teal);border-width:2px}
-  .bl-phone{position:relative;z-index:1;width:36%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
-  .bl-ic{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;gap:7px;transform:translate(-50%,-50%)}
-  .bl-ic img{width:58px;height:58px;border-radius:15px;box-shadow:0 12px 26px -8px rgba(0,0,0,.7)}
-  .bl-ic em{font-style:normal;font-size:12px;font-weight:700;color:#fff;line-height:1;white-space:nowrap}
-  .bl-ic.a{left:16%;top:24%}.bl-ic.b{left:84%;top:24%}.bl-ic.c{left:16%;top:76%}.bl-ic.d{left:84%;top:76%}
-  @media(max-width:980px){.shield-g{grid-template-columns:1fr;gap:26px}.bl-stage{max-width:360px}}
-  @media(max-width:640px){.bl-stage{max-width:300px}.bl-ic img{width:46px;height:46px;border-radius:12px}.bl-ic em{font-size:11px}}
+  /* pilares com icone */
+  .pillar .pil-ic{display:block;width:56px;height:56px;margin-bottom:18px}
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
@@ -1005,9 +993,9 @@
       <p class="lead">Não é mais conteúdo. São canais que o seu cliente não consegue ignorar, cada um entrando no momento certo.</p>
     </div>
     <div class="pillars" style="margin-bottom:0">
-      <div class="card pillar reveal"><span class="k">01</span><h3>Romper</h3><p>Ligação no celular e SMS na tela, fora do ambiente saturado onde o seu cliente já ignora dez outras marcas.</p></div>
-      <div class="card pillar reveal"><span class="k">02</span><h3>Sequenciar</h3><p>Ligação, SMS e Flash em momentos estratégicos do funil. Cada canal com um papel, nenhum substitui o outro.</p></div>
-      <div class="card pillar reveal"><span class="k">03</span><h3>Medir</h3><p>Quem atendeu, quem ouviu até o final, quem clicou. Dados para ajustar a operação enquanto ela acontece.</p></div>
+      <div class="card pillar reveal"><img class="pil-ic" src="assets/foguete-verde.svg" alt="" width="56" height="56" loading="lazy"><span class="k">01</span><h3>Romper</h3><p>Ligação no celular e SMS na tela, fora do ambiente saturado onde o seu cliente já ignora dez outras marcas.</p></div>
+      <div class="card pillar reveal"><img class="pil-ic" src="assets/sequencia-verde.svg" alt="" width="56" height="56" loading="lazy"><span class="k">02</span><h3>Sequenciar</h3><p>Ligação, SMS e Flash em momentos estratégicos do funil. Cada canal com um papel, nenhum substitui o outro.</p></div>
+      <div class="card pillar reveal"><img class="pil-ic" src="assets/medir-verde.svg" alt="" width="56" height="56" loading="lazy"><span class="k">03</span><h3>Medir</h3><p>Quem atendeu, quem ouviu até o final, quem clicou. Dados para ajustar a operação enquanto ela acontece.</p></div>
     </div>
 
   </div>
