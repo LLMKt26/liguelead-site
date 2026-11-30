@@ -930,6 +930,17 @@
     .qs-emp ul{grid-template-columns:repeat(4,1fr);gap:16px 8px}
     .qs-emp img{width:64px;height:64px}
   }
+  /* rodada de ajustes de quem somos */
+  .qs-faz .qs-dest{display:inline-block;margin-top:16px;font-size:18px;font-weight:700;line-height:1.3;color:var(--black);background:var(--teal);border-radius:8px;padding:10px 14px 9px}
+  .qs-faz .qs-dest+p{margin-top:10px}
+  .qs-duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+  .qs-duo article{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 28px 30px;border-top:4px solid var(--teal)}
+  .qs-duo .k{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-ink)}
+  .qs-duo h3{font-size:23px;line-height:1.2;font-weight:700;color:var(--navy);margin:10px 0 8px;letter-spacing:-.01em}
+  .qs-duo p{font-size:16.5px;color:var(--text)}
+  .seg5-t{margin:-20px 0 22px;font-size:17px;font-weight:500;color:var(--navy)}
+  .seg5 .k{white-space:nowrap}
+  @media(max-width:760px){.qs-duo{grid-template-columns:1fr;margin-top:28px}.qs-duo article{padding:22px 20px 24px}.seg5-t{margin-top:-8px}}
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
@@ -979,8 +990,8 @@
 <section class="pd-hero" id="quem-somos">
   <div class="wrap">
     <span class="label dark"><svg><use href="#i-check"/></svg>Quem somos</span>
-    <h1>Uma infraestrutura. Quatro canais. <span class="t">Cobertura total da sua audiência.</span></h1>
-    <p class="lead">A LigueLead opera quatro canais de comunicação direta que, combinados, garantem que sua mensagem alcance <b>até 85% da sua base em minutos</b>. Cada canal tem um papel específico. Juntos, formam a Blindagem de Atenção.</p>
+    <h1>Uma infraestrutura. Múltiplos canais. <span class="t">Cobertura total da sua audiência.</span></h1>
+    <p class="lead">A LigueLead opera por múltiplos canais de comunicação direta que, combinados, garantem que sua mensagem alcance <b>em média 85% da sua base em poucos minutos</b>. Cada canal tem um papel específico e juntos, formam a Blindagem de Atenção que você precisa para vender mais.</p>
     <div class="pd-hero-cta">
       <a class="btn" href="../contato/" data-goform>Fale com um especialista</a>
       <a class="link-arrow" href="../metodologia/">Conheça a metodologia<svg><use href="#i-arrow"/></svg></a>
@@ -994,40 +1005,23 @@
     <div class="qs-sobre">
       <div class="reveal">
         <span class="label"><svg><use href="#i-check"/></svg>Quem somos</span>
-        <h2 class="h2">Uma plataforma de automação de <b>marketing e vendas.</b></h2>
-        <p>A LigueLead é uma plataforma de automação de marketing e vendas, que apoiou mais de 30 mil lançamentos só em 2024.</p>
-        <p>Fundada há 4 anos, vem revolucionando o mercado de marketing digital com estratégias inovadoras de engajamento, retenção de audiência e conversão em vendas.</p>
-        <p>Somos referência no mercado, ajudando negócios digitais a escalar seus resultados com técnicas de comunicação automatizada.</p>
+        <h2 class="h2">Plataforma de automação de <b>marketing e vendas.</b></h2>
+        <p>A LigueLead é uma plataforma de automação de marketing e vendas, que apoiou mais de 150 mil lançamentos só no último ano.</p>
+        <p>No mercado desde 2020, nasceu para atender a alta demanda dos lançamentos e se especializou em alto volume de disparos e em régua de comunicação inteligente e personalizada.</p>
+        <p>Com notas de 93% de satisfação dos clientes, é considerada referência Nº 1 no mercado, ajudando diversos negócios a escalar seus resultados com técnicas de comunicação automatizada.</p>
       </div>
       <div class="qs-faz reveal">
         <span class="bn-band">O que fazemos</span>
         <h3>Automatizamos processos de marketing e vendas que permitem <span>escala</span> e <span>alavancagem de faturamento.</span></h3>
         <p>Levamos sua mensagem para 100% da sua audiência de forma individual, personalizada e rápida.</p>
         <p>Seja para disparos em massa, fluxos automáticos individualizados ou por integração, use os recursos com maior alcance do Brasil!</p>
-        <p>Sem precisar se preocupar com bloqueio de números e sem precisar gastar seu tempo com ferramentas complicadas.</p>
+        <p class="qs-dest">Sem precisar se preocupar com bloqueio de números</p>
+        <p>e sem precisar gastar seu tempo com ferramentas complicadas.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- alcance -->
-<section class="sec qs" id="alcance" style="background:#fff">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="label"><svg><use href="#i-check"/></svg>Alcance</span>
-      <h2 class="h2">Cada canal com seu papel. <b>Nenhum substitui o outro.</b></h2>
-    </div>
-    <div class="big4 light reveal">
-      <div><div class="n num">25 mil<span class="t">+</span></div><p>clientes ativos</p></div>
-      <div><div class="n num">150 mil<span class="t">+</span></div><p>lançamentos</p></div>
-      <div><div class="n num">2 bi<span class="t">+</span></div><p>SMS entregues</p></div>
-      <div><div class="n num">97<span class="t">%</span></div><p>de satisfação</p></div>
-    </div>
-    <div class="qs-ch">
-      <a class="card reveal" href="../produtos/#ligacao"><div class="ctop"><img class="ic" src="../assets/ic/icon-voz.webp" alt="" width="72" height="72" loading="lazy"><span class="k">01</span></div><h3>Ligação Gravada</h3><p class="s">O canal com maior taxa de engajamento.</p><p>+80% de atendimento. +60% ouvem até o final. Bina inteligente, detecção de caixa postal, pague só por ligação atendida.</p><span class="pd-more">Conhecer o canal<svg><use href="#i-arrow"/></svg></span></a>
-      <a class="card reveal" href="../produtos/#sms"><div class="ctop"><img class="ic" src="../assets/ic/icon-sms.webp" alt="" width="72" height="72" loading="lazy"><span class="k">02</span></div><h3>SMS Shortcode</h3><p class="s">Sua mensagem no bolso do lead em segundos.</p><p>Envio massivo com link clicável, variáveis personalizadas e encurtador com rastreio de cliques. Custo por impacto imbatível.</p><span class="pd-more">Conhecer o canal<svg><use href="#i-arrow"/></svg></span></a>
-      <a class="card reveal" href="../produtos/#flash"><div class="ctop"><img class="ic" src="../assets/ic/icon-flash.webp" alt="" width="72" height="72" loading="lazy"><span class="k">03</span></div><h3>SMS Flash</h3><p class="s">A mensagem que trava a tela.</p><p>Sobreposição total. Para comunicações de máxima urgência onde atenção imediata é inegociável.</p><span class="pd-more">Conhecer o canal<svg><use href="#i-arrow"/></svg></span></a>
-      <a class="card reveal" href="../produtos/#flow"><div class="ctop"><img class="ic" src="../assets/ic/icon-flow.webp" alt="" width="72" height="72" loading="lazy"><span class="k">04</span></div><h3>LigueLead Flow</h3><p class="s">Automação que orquestra todos os canais.</p><p>Motor de automação que combina voz + SMS em fluxos sequenciais com condições, delays inteligentes, tags e integrações.</p><span class="pd-more">Conhecer o canal<svg><use href="#i-arrow"/></svg></span></a>
+    <div class="qs-duo">
+      <article class="reveal"><span class="k">Parceria</span><h3>Mais do que um fornecedor de mensageria.</h3><p>A LigueLead é parceira de negócio, focada em desenvolver performance e gerar mais resultado para os nossos clientes.</p></article>
+      <article class="reveal"><span class="k">Internacional</span><h3>Ligação e SMS para além do Brasil.</h3><p>A mesma infraestrutura também entrega ligação e SMS para a América Latina e os Estados Unidos.</p></article>
     </div>
   </div>
 </section>
@@ -1070,12 +1064,13 @@
       <span class="label"><svg><use href="#i-lock"/></svg>Segurança e compliance</span>
       <h2 class="h2">Homologada pela ANATEL. Tecnologia própria. <span class="t">5 camadas de segurança.</span></h2>
     </div>
+    <p class="seg5-t reveal">As 5 camadas de segurança que protegem a sua operação:</p>
     <div class="seg5">
-      <article class="card reveal"><span class="k">01</span><h3>ANATEL</h3><p>Operação 100% regulamentada. Cada número, cada rota, cada SMS dentro da conformidade nacional.</p></article>
-      <article class="card reveal"><span class="k">02</span><h3>Anti-fraude</h3><p>Validação de conteúdo antes do envio. Filtros de blocklist. Prevenção de uso indevido da base.</p></article>
-      <article class="card reveal"><span class="k">03</span><h3>Bina inteligente</h3><p>Rotação de números para máxima entregabilidade. Sua ligação não cai em spam porque o número usado muda estrategicamente.</p></article>
-      <article class="card reveal"><span class="k">04</span><h3>Criptografia</h3><p>Dados em trânsito (TLS) e em repouso (AES-256) protegidos. LGPD-ready desde o dia zero.</p></article>
-      <article class="card reveal"><span class="k">05</span><h3>SLA contratual</h3><p>Disponibilidade e entregabilidade garantidas por contrato. Suporte humano em até 5 minutos, 7 dias por semana.</p></article>
+      <article class="card reveal"><span class="k">Camada 1</span><h3>ANATEL</h3><p>Operação 100% regulamentada. Cada número, cada rota, cada SMS dentro da conformidade nacional.</p></article>
+      <article class="card reveal"><span class="k">Camada 2</span><h3>Anti-fraude</h3><p>Validação de conteúdo antes do envio. Filtros de blocklist. Prevenção de uso indevido da base.</p></article>
+      <article class="card reveal"><span class="k">Camada 3</span><h3>Bina inteligente</h3><p>Rotação de números para máxima entregabilidade. Sua ligação não cai em spam porque o número usado muda estrategicamente.</p></article>
+      <article class="card reveal"><span class="k">Camada 4</span><h3>Criptografia</h3><p>Dados em trânsito (TLS) e em repouso (AES-256) protegidos. LGPD-ready desde o dia zero.</p></article>
+      <article class="card reveal"><span class="k">Camada 5</span><h3>SLA contratual</h3><p>Disponibilidade e entregabilidade garantidas por contrato. Suporte humano em até 5 minutos, 7 dias por semana.</p></article>
     </div>
   </div>
 </section>
