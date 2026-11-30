@@ -672,9 +672,9 @@
     .pd-nav a::after{left:0;right:auto;top:11px;bottom:11px;width:3px;height:auto;border-radius:3px;transform:scaleY(0)}
     .pd-nav a.on::after{transform:scaleY(1)}
   }
-  .pd{background:#fff;scroll-margin-top:124px}
+  .pd{background:#fff;scroll-margin-top:84px}
   .pd.alt{background:var(--bg)}
-  .pd-sim{background:#fff;padding-top:0;scroll-margin-top:124px}
+  .pd-sim{background:#fff;padding-top:0;scroll-margin-top:84px}
   .pd-k{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--teal-ink);border:1.5px solid var(--teal);border-radius:99px;padding:5px 13px 4px;line-height:1}
   .pd-top{display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:center;margin-bottom:36px}
   .pd-intro{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
@@ -786,7 +786,7 @@
     .sim-copy .h2{font-size:24px}
     .sim-copy p{font-size:15px}
     .sim-copy .sim-note{font-size:12.5px;padding-top:10px}
-    .sim-box{padding:12px;scroll-margin-top:122px}
+    .sim-box{padding:12px;scroll-margin-top:74px}
     .sim-seg{margin-bottom:10px}
     .sim-seg button{padding:9px 12px}
     .sim-box .sim-ph{display:block;position:relative;height:176px;margin:0 0 10px;padding-top:12px;overflow:hidden;border-radius:12px;border:1px solid var(--black-line);background:radial-gradient(120% 90% at 50% 0%,#11463F 0%,#0B0B0F 72%)}
@@ -961,22 +961,6 @@
     <p class="lead">Tempo de áudio, limite de caracteres, link, horário e cobrança. O que você precisa saber antes de disparar, num lugar só.</p>
   </div>
 </section>
-<nav class="pd-nav" id="pdNav" aria-label="Produtos nesta página">
-  <div class="wrap">
-    <button type="button" class="pd-nav-t" id="pdNavT" aria-expanded="false" aria-controls="pdNavL"><span>Nesta página</span><b id="pdNavC">Resumo</b><svg aria-hidden="true"><use href="#i-chev-d"/></svg></button>
-    <div class="pd-nav-l" id="pdNavL">
-      <a href="#resumo">Resumo</a>
-      <a href="#ligacao">Ligação</a>
-      <a href="#sms">SMS</a>
-      <a href="#flash">SMS Flash</a>
-      <a href="#simulador">Simulador</a>
-      <a href="#rcs">RCS</a>
-      <a href="#mais">IA e número digital</a>
-      <a href="#flow">Flow</a>
-      <a href="#regras">Regras gerais</a>
-    </div>
-  </div>
-</nav>
 
 <!-- resumo -->
 <section class="sec pd" id="resumo">
@@ -1735,30 +1719,6 @@ document.documentElement.className='js';
 
   /* ===== página de produtos: atalhos, custo do áudio e simulador de mensagem ===== */
   (function(){
-    var nav=document.getElementById('pdNav');
-    if(!nav)return;
-    var links=[].slice.call(nav.querySelectorAll('a'));
-    var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
-    var cur=-1;
-    var lab=document.getElementById('pdNavC'),tog=document.getElementById('pdNavT');
-    function shut(){nav.classList.remove('open');if(tog)tog.setAttribute('aria-expanded','false');}
-    if(tog)tog.addEventListener('click',function(){var o=!nav.classList.contains('open');nav.classList.toggle('open',o);tog.setAttribute('aria-expanded',o?'true':'false');});
-    links.forEach(function(a){a.addEventListener('click',shut);});
-    document.addEventListener('click',function(e){if(!nav.contains(e.target))shut();});
-    function mark(){
-      var y=window.scrollY+150,i=-1;
-      secs.forEach(function(s,k){if(s&&s.getBoundingClientRect().top+window.scrollY<=y)i=k;});
-      if(i===cur)return;
-      cur=i;
-      links.forEach(function(a,k){a.classList.toggle('on',k===i);});
-      if(lab&&i>=0)lab.textContent=links[i].textContent;
-    }
-    var hd=document.querySelector('header.top');
-    function stick(){if(hd)nav.style.top=(hd.offsetHeight-1)+'px';}
-    window.addEventListener('scroll',mark,{passive:true});
-    window.addEventListener('resize',function(){stick();mark();});
-    stick();mark();
-
     /* custo do áudio: 1 crédito a cada 30 segundos */
     var rng=document.getElementById('audSec');
     if(rng){
