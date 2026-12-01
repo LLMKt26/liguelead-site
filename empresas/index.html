@@ -727,6 +727,28 @@
   .iac-g em{font-style:normal;font-size:3.3cqw;color:rgba(255,255,255,.92)}
   .iac-end{margin-top:9cqw;width:17cqw;height:17cqw;border-radius:50%;background:#FF3B30;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
   .iac-end svg{width:9cqw;height:9cqw}
+  /* número virtual: tela de SMS */
+  .nvs{position:absolute;left:6.5%;right:6.5%;top:6.2%;bottom:6.2%;border-radius:9% / 4.2%;background:#fff;color:#000;display:flex;flex-direction:column;align-items:center;padding:5cqw 0 5cqw;font-family:-apple-system,'SF Pro Text','Segoe UI',system-ui,sans-serif;overflow:hidden}
+  .nvs-st{align-self:stretch;display:flex;align-items:center;justify-content:space-between;font-size:3.6cqw;padding:0 10cqw}
+  .nvs-st b{font-weight:600}
+  .nvs-st i{width:6.5cqw;height:3cqw;border-radius:1cqw;border:.4cqw solid rgba(0,0,0,.55);position:relative}
+  .nvs-st i::before{content:"";position:absolute;left:.5cqw;top:.5cqw;bottom:.5cqw;width:70%;border-radius:.4cqw;background:#000}
+  .nvs-h{position:relative;align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:1.2cqw;margin-top:4cqw;padding-bottom:3cqw;border-bottom:1px solid #E5E5EA;background:#F7F7F8}
+  .nvs-h>svg{position:absolute;left:5cqw;top:3cqw;width:6cqw;height:6cqw;color:#007AFF}
+  .nvs-av{width:13cqw;height:13cqw;border-radius:50%;background:linear-gradient(180deg,#B4B7C0,#8B8E98);color:#fff;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;margin-top:2cqw}
+  .nvs-av svg{width:11cqw;height:11cqw}
+  .nvs-h em{font-style:normal;font-size:3.4cqw;color:#000}
+  .nvs-d{margin-top:4cqw;font-size:3cqw;line-height:1.35;color:#8E8E93;text-align:center}
+  .nvs-b{align-self:flex-start;margin:3cqw 12cqw 0 5cqw;padding:3cqw 4cqw;border-radius:5cqw 5cqw 5cqw 1.6cqw;background:#E9E9EB;font-size:4.2cqw;line-height:1.32;text-align:left}
+  .nvs-b u{color:#007AFF;text-decoration:underline}
+  .nvs-c{margin-top:auto;align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:.6cqw;padding:2.6cqw 0;background:#D1D3D9;font-size:2.9cqw;color:#55555C}
+  .nvs-c b{font-size:4.6cqw;font-weight:500;color:#000;letter-spacing:.02em}
+  .nvs-in{order:-1;display:none}
+  .nvs-c{order:3}
+  .nvs-in{order:2;display:flex;align-self:stretch;align-items:center;gap:2.4cqw;margin:auto 4cqw 3cqw;font-size:3.6cqw;color:#8E8E93}
+  .nvs-in i{width:7.5cqw;height:7.5cqw;border-radius:50%;background:#E9E9EB;color:#55555C;font-style:normal;font-size:5.4cqw;line-height:1;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .nvs-in em{flex:1;font-style:normal;border:1px solid #D1D1D6;border-radius:99px;padding:1.8cqw 3.4cqw;text-align:left}
+  .nvs-in+.nvs-c,.nvs-c{margin-top:0}
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
@@ -900,11 +922,7 @@
           </div>
           <div class="scr" data-ch="5">
             <img src="../assets/tela-inicio-t.webp" alt="" width="526" height="1138" loading="lazy">
-            <div class="flash-dim"></div>
-            <div class="ovl" role="img" aria-label="Exemplo de número virtual: o código de verificação chega no painel da LigueLead">
-              <div class="ovl-h"><i></i>Seu número virtual<small>ativo</small></div>
-              <div class="ovl-n"><b>482 913</b><span>código recebido no seu painel</span><em>Copiar</em></div>
-            </div>
+            <div class="nvs" role="img" aria-label="Exemplo de número virtual: SMS com o código de verificação do WhatsApp chegando no aplicativo Mensagens do iPhone"><span class="nvs-st"><b>17:22</b><i></i></span><span class="nvs-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="nvs-av"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8.500" r="4.200"/><path d="M3.500 21a8.500 8.500 0 0 1 17 0z"/></svg></span><em>WhatsApp</em></span><span class="nvs-d">Mensagem de Texto · SMS<br>Hoje 17:22</span><span class="nvs-b">Seu código do WhatsApp: <u>482-913</u><br>Não compartilhe este código com ninguém.</span><span class="nvs-c">Do app Mensagens<b>482913</b></span><span class="nvs-in"><i>+</i><em>Mensagem de Texto</em></span></div>
           </div>
         </div></div>
       </div>
