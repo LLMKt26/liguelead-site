@@ -749,6 +749,11 @@
     .cvw em i{display:none}
   }
   @media(max-width:350px){.chan .ct{font-size:16.5px}.cvw em{font-size:11px}}
+  /* metodologia: três campanhas */
+  .bl-camp{display:inline-grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--black-2);border:1px solid var(--black-line);border-radius:99px}
+  .bl-camp button{font-family:inherit;font-size:15px;font-weight:700;line-height:1;color:var(--on-black-muted);background:none;border:none;border-radius:99px;padding:11px 22px;cursor:pointer;transition:background-color .25s var(--ease),color .25s var(--ease)}
+  .bl-camp button.on{background:var(--teal);color:var(--black)}
+  @media(max-width:640px){.bl-camp{display:grid;width:100%}.bl-camp button{padding:11px 6px;font-size:14px}}
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
@@ -833,18 +838,12 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="label dark"><svg><use href="#i-check"/></svg>Blindagem em ação</span>
-      <h2 class="h2" id="blAcaoH">Um lançamento típico, <span class="t">blindado do D-7 ao D+3.</span></h2>
-      <p class="lead" id="blAcaoP">Cada canal entra em um momento específico. Juntos, formam uma blindagem que cobre as janelas em que o lead costuma "escapar". Da inscrição até o fechamento do carrinho.</p>
+      <h2 class="h2" id="blAcaoH">Uma campanha de marketing, <span class="t">blindada do convite ao pós-evento.</span></h2>
+      <p class="lead" id="blAcaoP">Cada canal entra em um momento específico. Juntos, formam uma blindagem que cobre as janelas em que o lead costuma "escapar".</p>
+      <div class="bl-camp" id="blCamp" role="tablist" aria-label="Tipo de campanha"><button type="button" class="on" data-c="mkt">Marketing</button><button type="button" data-c="vendas">Vendas</button><button type="button" data-c="cobranca">Cobrança</button></div>
     </div>
-    <ol class="bl-line" id="blLine">
-      <li class="reveal"><span class="d">D-7</span><div class="c"><span class="ch">SMS Shortcode</span><h3>Lembrete de inscrição</h3><p>Aquece a base e confirma que o lead ainda está vivo na lista.</p></div></li>
-      <li class="reveal"><span class="d">D-3</span><div class="c"><span class="ch">Ligação Gravada</span><h3>Convite pessoal para a live</h3><p>Eleva a percepção de importância do evento. +80% de atendimento.</p></div></li>
-      <li class="reveal"><span class="d">D-1</span><div class="c"><span class="ch">SMS Flash</span><h3>Lembrete de véspera</h3><p>Aparece sobre a tela de bloqueio. Impossível ignorar.</p></div></li>
-      <li class="reveal d0"><span class="d">D0</span><div class="c"><span class="ch">Ligação Gravada</span><h3>Abertura de carrinho</h3><p>O momento mais crítico. Dispara no minuto zero, antes do e-mail chegar.</p></div></li>
-      <li class="reveal"><span class="d">D+1</span><div class="c"><span class="ch">SMS Shortcode</span><h3>Link de checkout</h3><p>Para o lead que engajou e ainda não comprou. Link direto pro pagamento.</p></div></li>
-      <li class="reveal"><span class="d">D+3</span><div class="c"><span class="ch">SMS Flash</span><h3>Último dia</h3><p>Recuperação final. Último gatilho antes do carrinho fechar.</p></div></li>
-    </ol>
-    <p class="bl-d0 reveal" id="blD0"><b>O momento D0 é o crítico.</b> É onde 30-40% do resultado do lançamento se decide. Aqui a ligação gravada tem prioridade, é o único canal em que você tem 100% de visibilidade de quem atendeu em tempo real.</p>
+    <ol class="bl-line" id="blLine"><li><span class="d">D-7</span><div class="c"><span class="ch">SMS Shortcode</span><h3>Convite</h3><p>Abre a campanha e confirma que o lead ainda está ativo na base.</p></div></li><li><span class="d">D-3</span><div class="c"><span class="ch">Ligação Gravada</span><h3>Convite na sua voz</h3><p>Eleva a percepção de importância do evento. +80% de atendimento.</p></div></li><li><span class="d">D-1</span><div class="c"><span class="ch">SMS Flash</span><h3>Lembrete de véspera</h3><p>Aparece sobre a tela de bloqueio. Impossível ignorar.</p></div></li><li class="d0"><span class="d">D0</span><div class="c"><span class="ch">Ligação Gravada</span><h3>Começou</h3><p>Toca no minuto em que o evento abre, antes do e-mail chegar.</p></div></li><li><span class="d">D0</span><div class="c"><span class="ch">SMS Shortcode</span><h3>Link de acesso</h3><p>Chega logo depois da ligação, com o caminho pra entrar.</p></div></li><li><span class="d">D+1</span><div class="c"><span class="ch">SMS Shortcode</span><h3>Pós-evento</h3><p>Agradece a presença e leva pro próximo passo.</p></div></li></ol>
+    <p class="bl-d0 reveal" id="blD0"><b>O D0 é o momento crítico.</b> A ligação entra primeiro, porque é o único canal em que você tem 100% de visibilidade de quem atendeu em tempo real.</p>
   </div>
 </section>
 
@@ -1174,6 +1173,19 @@ document.documentElement.className='js';
     function onBp(){place();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)play();else stop();}
     if(mq.addEventListener)mq.addEventListener('change',onBp);else if(mq.addListener)mq.addListener(onBp);
     onBp();
+  })();
+
+  /* ===== metodologia: três campanhas ===== */
+  (function(){
+    var box=document.getElementById('blCamp');if(!box)return;
+    if(/[?&]n=(dr|ecommerce|empresas|enterprise)/.test(location.search)){box.style.display='none';return;}
+    var C={"mkt": {"h": "Uma campanha de marketing, <span class=\"t\">blindada do convite ao pós-evento.</span>", "linha": "<li><span class=\"d\">D-7</span><div class=\"c\"><span class=\"ch\">SMS Shortcode</span><h3>Convite</h3><p>Abre a campanha e confirma que o lead ainda está ativo na base.</p></div></li><li><span class=\"d\">D-3</span><div class=\"c\"><span class=\"ch\">Ligação Gravada</span><h3>Convite na sua voz</h3><p>Eleva a percepção de importância do evento. +80% de atendimento.</p></div></li><li><span class=\"d\">D-1</span><div class=\"c\"><span class=\"ch\">SMS Flash</span><h3>Lembrete de véspera</h3><p>Aparece sobre a tela de bloqueio. Impossível ignorar.</p></div></li><li class=\"d0\"><span class=\"d\">D0</span><div class=\"c\"><span class=\"ch\">Ligação Gravada</span><h3>Começou</h3><p>Toca no minuto em que o evento abre, antes do e-mail chegar.</p></div></li><li><span class=\"d\">D0</span><div class=\"c\"><span class=\"ch\">SMS Shortcode</span><h3>Link de acesso</h3><p>Chega logo depois da ligação, com o caminho pra entrar.</p></div></li><li><span class=\"d\">D+1</span><div class=\"c\"><span class=\"ch\">SMS Shortcode</span><h3>Pós-evento</h3><p>Agradece a presença e leva pro próximo passo.</p></div></li>", "d0": "<b>O D0 é o momento crítico.</b> A ligação entra primeiro, porque é o único canal em que você tem 100% de visibilidade de quem atendeu em tempo real."}, "vendas": {"h": "Uma campanha de vendas, <span class=\"t\">blindada da oferta ao último dia.</span>", "linha": "<li><span class=\"d\">Abertura</span><div class=\"c\"><span class=\"ch\">Ligação Gravada</span><h3>Oferta aberta</h3><p>A sua voz avisa que a oferta abriu, antes do e-mail chegar.</p></div></li><li><span class=\"d\">Abertura</span><div class=\"c\"><span class=\"ch\">SMS Shortcode</span><h3>Link da oferta</h3><p>Chega na sequência, com o link direto pro checkout.</p></div></li><li class=\"d0\"><span class=\"d\">2 min</span><div class=\"c\"><span class=\"ch\">SMS Shortcode</span><h3>PIX ou boleto gerado</h3><p>O link de pagamento chega enquanto o comprador ainda está com o celular na mão.</p></div></li><li><span class=\"d\">1 h</span><div class=\"c\"><span class=\"ch\">SMS Flash</span><h3>Pedido reservado</h3><p>Abre por cima da tela pra quem gerou e não pagou.</p></div></li><li><span class=\"d\">D+1</span><div class=\"c\"><span class=\"ch\">Ligação Gravada</span><h3>Quem ainda não comprou</h3><p>Retoma a conversa com quem engajou e parou no caminho.</p></div></li><li><span class=\"d\">Último dia</span><div class=\"c\"><span class=\"ch\">SMS Flash</span><h3>Última chamada</h3><p>O último aviso antes de a oferta encerrar.</p></div></li>", "d0": "<b>Os primeiros 3 minutos são o momento crítico.</b> Se o lead gera um PIX ou boleto e não paga em 3 minutos, a chance de vender pra ele cai mais de 80%. Por isso a régua começa em 2 minutos."}, "cobranca": {"h": "Uma campanha de cobrança, <span class=\"t\">blindada do lembrete à regularização.</span>", "linha": "<li><span class=\"d\">D-5</span><div class=\"c\"><span class=\"ch\">SMS Shortcode</span><h3>Lembrete de vencimento</h3><p>Avisa antes, com o link da segunda via.</p></div></li><li class=\"d0\"><span class=\"d\">D0</span><div class=\"c\"><span class=\"ch\">Ligação Gravada</span><h3>Dia do vencimento</h3><p>A ligação lembra do prazo no dia certo.</p></div></li><li><span class=\"d\">D0</span><div class=\"c\"><span class=\"ch\">SMS Shortcode</span><h3>Segunda via</h3><p>Chega logo depois da ligação, com o link de pagamento.</p></div></li><li><span class=\"d\">D+3</span><div class=\"c\"><span class=\"ch\">Ligação Gravada</span><h3>Aviso de atraso</h3><p>Novas tentativas automáticas pra quem não atendeu.</p></div></li><li><span class=\"d\">D+7</span><div class=\"c\"><span class=\"ch\">SMS Flash</span><h3>Regularização</h3><p>Abre por cima da tela, com o pedido claro.</p></div></li><li><span class=\"d\">Pago</span><div class=\"c\"><span class=\"ch\">SMS Shortcode</span><h3>Confirmação</h3><p>Agradece o pagamento e encerra a régua.</p></div></li>", "d0": "<b>Avisar antes é o que evita o atraso.</b> A ligação no dia do vencimento chega em quem não abriu o lembrete, e você só paga pelas ligações atendidas."}};
+    var bts=[].slice.call(box.querySelectorAll('button'));
+    bts.forEach(function(b){b.addEventListener('click',function(){
+      var d=C[b.getAttribute('data-c')];
+      document.getElementById('blAcaoH').innerHTML=d.h;document.getElementById('blLine').innerHTML=d.linha;document.getElementById('blD0').innerHTML=d.d0;
+      bts.forEach(function(x){x.classList.toggle('on',x===b);});
+    });});
   })();
 
   /* ===== metodologia: versão por nicho (a padrão é a de lançamentos) ===== */
