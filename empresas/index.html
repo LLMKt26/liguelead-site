@@ -889,9 +889,9 @@
           <div class="scr" data-ch="5">
             <img src="../assets/tela-inicio-t.webp" alt="" width="526" height="1138" loading="lazy">
             <div class="flash-dim"></div>
-            <div class="ovl" role="img" aria-label="Exemplo de número digital: a ligação chega identificada com o número da empresa">
-              <div class="ovl-h"><i></i>Chamada recebida</div>
-              <div class="ovl-n"><b>Sua Empresa</b><span>número digital da sua operação</span><em>Liga e recebe ligações, sem chip</em></div>
+            <div class="ovl" role="img" aria-label="Exemplo de número virtual: o código de verificação chega no painel da LigueLead">
+              <div class="ovl-h"><i></i>Seu número virtual<small>ativo</small></div>
+              <div class="ovl-n"><b>482 913</b><span>código recebido no seu painel</span><em>Copiar</em></div>
             </div>
           </div>
         </div></div>
@@ -908,7 +908,7 @@
           <button type="button" class="chan reveal" data-ch="2" role="tab" aria-selected="false"><span class="k">03</span><span><span class="ct">SMS</span><span class="cp">Mensagem curta, link clicável e entrega instantânea. Custo por impacto menor que qualquer canal de remarketing.</span></span><span class="cvw"><em><i>toque para </i>ver detalhes</em><svg class="cv" aria-hidden="true"><use href="#i-chev-d"/></svg></span></button>
           <button type="button" class="chan reveal" data-ch="3" role="tab" aria-selected="false"><span class="k">04</span><span><span class="ct">RCS</span><span class="cp">A mensagem com a sua marca, imagem e botão, direto no aplicativo de mensagens do celular.</span></span><span class="cvw"><em><i>toque para </i>ver detalhes</em><svg class="cv" aria-hidden="true"><use href="#i-chev-d"/></svg></span></button>
           <button type="button" class="chan reveal" data-ch="4" role="tab" aria-selected="false"><span class="k">05</span><span><span class="ct">Ligação com IA</span><span class="cp">Uma conversa de verdade no telefone, conduzida por inteligência artificial, pra falar com a sua base sem depender de fila de atendimento.</span></span><span class="cvw"><em><i>toque para </i>ver detalhes</em><svg class="cv" aria-hidden="true"><use href="#i-chev-d"/></svg></span></button>
-          <button type="button" class="chan reveal" data-ch="5" role="tab" aria-selected="false"><span class="k">06</span><span><span class="ct">Número digital</span><span class="cp">O número da sua operação na nuvem, pronto pra ligar e receber ligações sem depender de chip ou aparelho.</span></span><span class="cvw"><em><i>toque para </i>ver detalhes</em><svg class="cv" aria-hidden="true"><use href="#i-chev-d"/></svg></span></button>
+          <button type="button" class="chan reveal" data-ch="5" role="tab" aria-selected="false"><span class="k">06</span><span><span class="ct">Número virtual</span><span class="cp">Outro número para o WhatsApp e os seus aplicativos, sem comprar chip. O código de verificação chega no seu painel.</span></span><span class="cvw"><em><i>toque para </i>ver detalhes</em><svg class="cv" aria-hidden="true"><use href="#i-chev-d"/></svg></span></button>
         </div>
         <p class="chan-note reveal"><b>Se o seu número de WhatsApp cair, a ligação e o SMS continuam chegando sem banimento e sem bloqueios.</b> Infraestrutura própria, homologada pela ANATEL, com escala de +20 milhões de disparos num único dia.</p>
         <a class="chan-more reveal" href="../produtos/">Clique e veja como cada canal funciona<svg aria-hidden="true"><use href="#i-arrow"/></svg><small>por que usar, como usar e as regras</small></a>
@@ -1037,7 +1037,7 @@
         <p>Infraestrutura de mensageria. Feita para quem não pode falhar.</p>
         <span class="foot-badge">Homologada pela ANATEL</span>
       </div>
-      <div><h4>Produto</h4><a href="../produtos/">Ligação gravada</a><a href="../produtos/">SMS</a><a href="../produtos/">SMS Flash</a><a href="../produtos/">RCS</a><a href="../produtos/">Ligação com IA</a><a href="../produtos/">Número digital</a></div>
+      <div><h4>Produto</h4><a href="../produtos/">Ligação gravada</a><a href="../produtos/">SMS</a><a href="../produtos/">SMS Flash</a><a href="../produtos/">RCS</a><a href="../produtos/">Ligação com IA</a><a href="../produtos/#numero">Número virtual</a></div>
       <div><h4>Empresa</h4><a href="../metodologia/?n=empresas">Blindagem de Atenção</a><a href="#como-usar">Como usar</a><a href="../clientes/">Clientes</a></div>
       <div><h4>Falar com a gente</h4><a href="#contato" data-goform>Contato</a><a href="https://liguelead.com.br/termos-de-uso/" target="_blank" rel="noopener">Termos de uso</a><a href="https://liguelead.com.br/politica-privacidade/" target="_blank" rel="noopener">Política de privacidade</a></div>
     </div>
@@ -1384,7 +1384,7 @@ document.documentElement.className='js';
   /* ===== faixas corridas ===== */
   (function(){
     var ts=[].slice.call(document.querySelectorAll(".ticker-track"));if(!ts.length)return;
-    var item=["Ligação gravada","SMS","SMS Flash","RCS","Ligação com IA","Número digital"].map(function(t){return '<span>'+t+'<i>/</i></span>';}).join('');
+    var item=["Ligação gravada","SMS","SMS Flash","RCS","Ligação com IA","Número virtual"].map(function(t){return '<span>'+t+'<i>/</i></span>';}).join('');
     var s="";for(var i=0;i<5;i++)s+=item;ts.forEach(function(t){t.innerHTML=s+s;});
   })();
 
