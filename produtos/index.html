@@ -723,6 +723,18 @@
   .gi svg{width:20px;height:20px}
   .gi.big{width:48px;height:48px;border-radius:12px;margin-bottom:18px}
   .gi.big svg{width:24px;height:24px}
+  /* produtos rodada 2 */
+  .pd-hero-g{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .pd-hero-img{display:block;width:100%;max-width:470px;height:auto;margin-left:auto}
+  .pd-nm{font-size:clamp(38px,5vw,60px);line-height:1.02;font-weight:700;color:var(--navy);letter-spacing:-.025em}
+  .pd-tg{font-size:clamp(22px,2.5vw,30px);line-height:1.2;font-weight:300;color:var(--navy);letter-spacing:-.01em;margin-top:-6px}
+  .pd-tg .t{color:var(--teal);font-weight:700}
+  .pd-big b{white-space:nowrap}
+  .pd-shot .stage{background:none;padding:0;overflow:visible;border-radius:0}
+  .pd-shot .phone{width:min(250px,80%);filter:drop-shadow(0 30px 34px rgba(38,38,85,.28))}
+  .pd-extra.one{grid-template-columns:1fr}
+  @media(max-width:920px){.pd-hero-g{grid-template-columns:1fr;gap:26px}.pd-hero-img{max-width:380px;margin:0 auto}.pd-shot .stage{padding:0}.pd-shot .phone{width:min(210px,56%)}}
+  @media(max-width:640px){.pd-nm{font-size:38px}.pd-tg{font-size:21px;margin-top:-4px}.pd-big b{font-size:21px;white-space:normal}}
   /* resumo */
   .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .glance .card{padding:26px 26px 26px;border:1px solid var(--line);box-shadow:none;display:flex;flex-direction:column}
@@ -805,6 +817,20 @@
     .sim-alerts{margin-top:10px;gap:6px}
     .sim-alerts li{font-size:13.5px}
   }
+  /* simulador: quatro canais */
+  .sim-seg{grid-template-columns:repeat(4,auto)}
+  .sim-seg button{padding:10px 16px}
+  .sim-play{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-family:inherit;font-size:15px;font-weight:700;line-height:1;color:var(--black);background:var(--teal);border:none;border-radius:99px;padding:12px 18px;cursor:pointer}
+  .sim-play svg{width:17px;height:17px}
+  .sim-play[hidden]{display:none}
+  .rcsn{position:absolute;left:9%;right:9%;top:15%;background:#fff;color:#111;border-radius:5cqw;overflow:hidden;font-family:-apple-system,'SF Pro Text','Segoe UI',system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .rcsn-h{display:flex;align-items:center;gap:2.4cqw;padding:3.4cqw 4cqw;border-bottom:1px solid #ECECF0;font-size:4cqw;font-weight:700}
+  .rcsn-h i{width:6cqw;height:6cqw;border-radius:50%;background:var(--teal);flex:0 0 auto}
+  .rcsn-h em{margin-left:auto;font-style:normal;font-size:3cqw;font-weight:600;color:var(--teal-ink)}
+  .rcsn-m{padding:3.6cqw 4cqw;font-size:3.9cqw;line-height:1.32;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden}
+  .rcsn-b{margin:0 4cqw 4cqw;padding:2.8cqw;border-radius:99px;background:var(--purple);color:#fff;text-align:center;font-size:3.7cqw;font-weight:600}
+  .sim-nums b{font-size:26px}
+  @media(max-width:760px){.sim-seg{grid-template-columns:repeat(4,1fr)}.sim-seg button{padding:9px 2px;font-size:12.5px}.sim-box .sim-ph .rcsn{top:9%}.sim-box .sim-ph .rcsn-m{-webkit-line-clamp:3}.sim-play{margin-top:8px;padding:10px 16px;font-size:14px}.sim-nums b{font-size:19px}}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   /* flow */
   .flowhero{display:grid;grid-template-columns:.82fr 1.18fr;gap:28px 56px;align-items:center}
@@ -972,10 +998,13 @@
 
 <!-- INFRAESTRUTURA: CANAIS, PRODUTOS E INTEGRAÇÕES -->
 <section class="pd-hero" id="infraestrutura">
-  <div class="wrap">
-    <span class="label dark"><svg><use href="#i-check"/></svg>Produtos</span>
-    <h1>Tudo sobre os nossos canais: <b>por que usar, como usar</b> e <span class="t">as regras de cada um.</span></h1>
-    <p class="lead">Tempo de áudio, limite de caracteres, link, horário e cobrança. O que você precisa saber antes de disparar, num lugar só.</p>
+  <div class="wrap pd-hero-g">
+    <div>
+      <span class="label dark"><svg><use href="#i-check"/></svg>Produtos</span>
+      <h1>Tudo sobre os nossos canais: <b>por que usar, como usar</b> e <span class="t">as regras de cada um.</span></h1>
+      <p class="lead">Tempo de áudio, limite de caracteres, link, horário e cobrança. O que você precisa saber antes de disparar, num lugar só.</p>
+    </div>
+    <img class="pd-hero-img" src="../assets/mockup-celulares.webp" alt="Ligação gravada, SMS Flash e SMS no celular do cliente" width="500" height="403">
   </div>
 </section>
 
@@ -1031,12 +1060,13 @@
     <div class="pd-top">
       <div class="pd-intro reveal">
         <span class="pd-k">01</span>
-        <h2 class="h2">Ligação gravada: <b>a sua voz</b> <span class="t">tocando no celular do cliente.</span></h2>
+        <h2 class="pd-nm">Ligação gravada</h2>
+        <p class="pd-tg">A sua voz <span class="t">tocando no celular do cliente.</span></p>
         <p class="lead">O celular toca, a pessoa atende e ouve a sua mensagem. Você atinge mais de 80% da lista em poucos minutos, com mais de 60% das pessoas ouvindo o áudio até o final.</p>
         <ul class="pd-big">
-          <li><b>25 s</b><span>é o tempo ideal do áudio pra gastar só 1 crédito</span></li>
+          <li><b>30 s</b><span>de ligação a cada crédito</span></li>
           <li><b>8h às 22h</b><span>horário permitido, todos os dias</span></li>
-          <li><b>R$ 0</b><span>se a pessoa não atender, você não paga</span></li>
+          <li><b>Você não paga</b><span>se a pessoa não atender a ligação</span></li>
         </ul>
       </div>
       <div class="pd-shot reveal"><div class="stage"><div class="phone"><img class="scr on" src="../assets/tela-ligacao-t.webp" alt="Ligação da LigueLead chegando no celular" width="526" height="1138"></div></div></div>
@@ -1054,12 +1084,9 @@
         </ul>
       </article>
       <article class="card pd-card reveal">
-        <h3>Como usar</h3>
-        <ol class="pd-steps">
-          <li><span><b>Crie o template de ligação</b> e escolha de onde vem o áudio: arquivo pronto, gravação pelo navegador ou texto convertido em voz por IA.</span></li>
-          <li><span><b>Ouça a prévia.</b> A plataforma já mostra a duração e quantos créditos cada ligação atendida vai consumir.</span></li>
-          <li><span><b>Crie o envio:</b> campanha, tags do público, dia e janela de horário.</span></li>
-          <li><span><b>Defina tentativas e intervalo</b> e confirme. O disparo roda sozinho.</span></li>
+        <h3>A estrutura de ligação que funciona</h3>
+        <ol class="pd-chain">
+          <li>Hook</li><li>Saudação e identificação</li><li>Avisar que é gravação</li><li>Motivo da ligação</li><li>Informações importantes, como horário e link</li><li>Promessa poderosa</li><li>CTA único</li>
         </ol>
       </article>
     </div>
@@ -1077,24 +1104,6 @@
       <p class="pd-tip"><b>Dica de ouro:</b> a ligação pode durar até 30 segundos pra descontar 1 crédito só, mas o ideal é gravar a mensagem com 25 segundos. Assim você tem 5 segundos de folga pra ligação terminar sem cobrar o segundo crédito. Na voz gerada por IA, siglas e nomes próprios podem soar estranhos: ouça a prévia antes de salvar.</p>
     </div>
 
-    <div class="pd-extra">
-      <article class="card pd-card reveal">
-        <h3>A estrutura de ligação que funciona</h3>
-        <ol class="pd-chain">
-          <li>Hook</li><li>Saudação e identificação</li><li>Avisar que é gravação</li><li>Motivo da ligação</li><li>Informações importantes, como horário e link</li><li>Promessa poderosa</li><li>CTA único</li>
-        </ol>
-      </article>
-      <article class="card pd-card reveal">
-        <h3>Calcule o custo do seu áudio</h3>
-        <div class="calc" id="calcAudio">
-          <label for="audSec">Duração do áudio: <b id="audOut">25 segundos</b></label>
-          <input type="range" id="audSec" min="5" max="180" step="5" value="25">
-          <p class="calc-res"><b id="audCred">1 crédito</b> por ligação atendida</p>
-          <p class="calc-note" id="audHint">Tempo ideal: 5 segundos de folga pra ligação terminar dentro de 1 crédito.</p>
-        </div>
-        <div class="pd-also"><b>Ligação com interação.</b> A pessoa responde no teclado do celular ("tecle 1") e a ligação pode enviar um SMS com o link, encerrar a chamada ou tirar o número da sua lista.</div>
-      </article>
-    </div>
   </div>
 </section>
 
@@ -1104,8 +1113,9 @@
     <div class="pd-top">
       <div class="pd-intro reveal">
         <span class="pd-k">02</span>
-        <h2 class="h2">SMS: <b>o link clicável</b> <span class="t">que chega em segundos.</span></h2>
-        <p class="lead">Faça lembretes, leve a sua audiência pro link certo e gere muitos cliques investindo muito pouco. Mensagem curta, direta e com entrega instantânea.</p>
+        <h2 class="pd-nm">SMS</h2>
+        <p class="pd-tg">O link clicável <span class="t">que chega em segundos.</span></p>
+        <p class="lead">Faça lembretes, leve a sua audiência pro link certo e gere cliques investindo muito pouco. Mensagem curta, direta e com envio instantâneo.</p>
         <ul class="pd-big">
           <li><b>160</b><span>caracteres por crédito</span></li>
           <li><b>24 h</b><span>pode ser enviado em qualquer horário</span></li>
@@ -1127,12 +1137,9 @@
         </ul>
       </article>
       <article class="card pd-card reveal">
-        <h3>Como usar</h3>
-        <ol class="pd-steps">
-          <li><span><b>Crie o template de SMS</b> e escreva a mensagem. O contador mostra os caracteres e quantos SMS serão cobrados.</span></li>
-          <li><span><b>Encurte o link</b> na própria plataforma. Ele sai com o domínio ligue.ly e conta os cliques.</span></li>
-          <li><span><b>Confira a prévia</b> de como a mensagem chega no celular.</span></li>
-          <li><span><b>Crie o envio:</b> campanha, tags do público, dia e horário.</span></li>
+        <h3>A estrutura de SMS que funciona</h3>
+        <ol class="pd-chain">
+          <li>Identificação do especialista ou do projeto em CAIXA ALTA</li><li>Mensagem objetiva</li><li>CTA único e específico</li><li>Link encurtado pra medir</li>
         </ol>
       </article>
     </div>
@@ -1150,19 +1157,6 @@
       <p class="pd-tip"><b>Descadastro automático:</b> quem responde SAIR, PARE, PARAR ou STOP entra na sua blocklist e não recebe mais os seus envios.</p>
     </div>
 
-    <div class="pd-extra">
-      <article class="card pd-card reveal">
-        <h3>A estrutura de SMS que funciona</h3>
-        <ol class="pd-chain">
-          <li>Identificação do especialista ou do projeto em CAIXA ALTA</li><li>Mensagem objetiva</li><li>CTA único e específico</li><li>Link encurtado pra medir</li>
-        </ol>
-      </article>
-      <article class="card pd-card reveal">
-        <h3>Exemplo pronto</h3>
-        <div class="msg" data-count>LIGUELEAD: Ana, sua aula comeca hoje as 20h. Garanta seu lugar na sala: ligue.ly/aula</div>
-        <p class="calc-note">Sem acento e sem emoji de propósito: assim a mensagem chega igual em qualquer aparelho.</p>
-      </article>
-    </div>
   </div>
 </section>
 
@@ -1172,7 +1166,8 @@
     <div class="pd-top">
       <div class="pd-intro reveal">
         <span class="pd-k">03</span>
-        <h2 class="h2">SMS Flash: <b>o famoso</b> <span class="t">trava-tela.</span></h2>
+        <h2 class="pd-nm">SMS Flash</h2>
+        <p class="pd-tg">O famoso <span class="t">trava-tela.</span></p>
         <p class="lead">A mensagem abre por cima de tudo, sem a pessoa precisar entrar na caixa de mensagens. Perfeito pra ações de emergência, quando você precisa da atenção da sua audiência agora.</p>
         <ul class="pd-big">
           <li><b>160</b><span>caracteres é o limite da mensagem</span></li>
@@ -1204,12 +1199,9 @@
         </ul>
       </article>
       <article class="card pd-card reveal">
-        <h3>Como usar</h3>
-        <ol class="pd-steps">
-          <li><span><b>Crie o template de SMS Flash.</b> O editor é o mesmo do SMS, com contador de caracteres.</span></li>
-          <li><span><b>Escreva texto simples</b>, curto e com um único pedido.</span></li>
-          <li><span><b>Crie o envio</b> ou agende pra data e hora exatas em que a mensagem precisa aparecer.</span></li>
-          <li><span><b>Combine com o SMS:</b> o Flash chama a atenção e o SMS leva o link.</span></li>
+        <h3>A estrutura de SMS Flash que funciona</h3>
+        <ol class="pd-chain">
+          <li>Identificação do especialista ou do projeto em CAIXA ALTA</li><li>Palavras em CAIXA ALTA pra destacar</li><li>Mensagem de urgência</li><li>CTA único e específico</li>
         </ol>
       </article>
     </div>
@@ -1226,19 +1218,6 @@
       </div>
     </div>
 
-    <div class="pd-extra">
-      <article class="card pd-card reveal">
-        <h3>A estrutura de SMS Flash que funciona</h3>
-        <ol class="pd-chain">
-          <li>Identificação do especialista ou do projeto em CAIXA ALTA</li><li>Palavras em CAIXA ALTA pra destacar</li><li>Mensagem de urgência</li><li>CTA único e específico</li>
-        </ol>
-      </article>
-      <article class="card pd-card reveal">
-        <h3>Exemplo pronto</h3>
-        <div class="msg" data-count>LIGUELEAD: a aula COMECA AGORA. Abra o link que te mandamos por SMS e entre na sala.</div>
-        <p class="calc-note">Nada de link aqui: no Flash ele não abre. O link vai no SMS.</p>
-      </article>
-    </div>
   </div>
 </section>
 
@@ -1249,18 +1228,21 @@
       <div class="sim-copy">
         <span class="label dark"><svg><use href="#i-check"/></svg>Simulador</span>
         <h2 class="h2">Teste a sua mensagem <span class="t">antes de enviar.</span></h2>
-        <p>Escreva o seu texto e veja na hora como ele chega no celular, quantos caracteres tem, quantos SMS serão cobrados e o que pode atrapalhar a entrega.</p>
-        <p class="sim-note">É uma estimativa pela regra de 160 caracteres por crédito. O valor final aparece na plataforma, na hora de agendar.</p>
+        <p>Escolha o canal, escreva o seu texto e veja na hora como ele chega no celular. Na ligação, dá pra ouvir o texto falado.</p>
+        <p class="sim-note">Os números são estimativas. O valor final aparece na plataforma, na hora de agendar.</p>
       </div>
       <div class="sim-box">
-        <div class="sim-seg" role="tablist" aria-label="Tipo de mensagem">
+        <div class="sim-seg" role="tablist" aria-label="Canal">
+          <button type="button" data-kind="call" role="tab" aria-selected="false">Ligação</button>
           <button type="button" class="on" data-kind="sms" role="tab" aria-selected="true">SMS</button>
           <button type="button" data-kind="flash" role="tab" aria-selected="false">SMS Flash</button>
+          <button type="button" data-kind="rcs" role="tab" aria-selected="false">RCS</button>
         </div>
         <label class="sr" for="simTxt">Sua mensagem</label>
         <textarea id="simTxt" rows="5" spellcheck="false">LIGUELEAD: Ana, sua aula comeca hoje as 20h. Garanta seu lugar na sala: ligue.ly/aula</textarea>
+        <button type="button" class="sim-play" id="simPlay" hidden><svg aria-hidden="true"><use href="#i-num"/></svg><span>Ouvir a ligação</span></button>
         <div class="sim-nums">
-          <div><b id="simChars">0</b><span>caracteres</span></div>
+          <div><b id="simChars">0</b><span id="simCharsL">caracteres</span></div>
           <div><b id="simParts">1</b><span id="simPartsL">SMS cobrado</span></div>
           <div><b id="simLeft">160</b><span id="simLeftL">até o próximo SMS</span></div>
         </div>
@@ -1268,9 +1250,10 @@
       </div>
       <div class="sim-ph" aria-hidden="true">
         <div class="phone"><div class="scr on">
-          <img src="../assets/tela-inicio-t.webp" alt="" width="526" height="1138" loading="lazy">
+          <img id="simImg" src="../assets/tela-inicio-t.webp" alt="" width="526" height="1138" loading="lazy">
           <div class="flash-dim" id="simDim"></div>
           <div class="flash" id="simFlash"><div class="flash-t">SMS Flash</div><div class="flash-m" id="simFlashM"></div><div class="flash-b">Dispensar</div></div>
+          <div class="rcsn" id="simRcs" hidden><div class="rcsn-h"><i></i><span>Sua Marca</span><em>verificada</em></div><div class="rcsn-m" id="simRcsM"></div><div class="rcsn-b">Saiba mais</div></div>
           <div class="smsn" id="simSms"><div class="smsn-h"><i></i><span>Mensagens</span><em>agora</em></div><div class="smsn-m" id="simSmsM"></div></div>
         </div></div>
         <p id="simPhL">Assim o SMS chega na tela</p>
@@ -1285,12 +1268,13 @@
     <div class="pd-top">
       <div class="pd-intro reveal">
         <span class="pd-k">04</span>
-        <h2 class="h2">RCS: a mensagem <b>com a sua marca,</b> <span class="t">imagem e botão.</span></h2>
+        <h2 class="pd-nm">RCS</h2>
+        <p class="pd-tg">A mensagem com a sua marca, <span class="t">imagem e botão.</span></p>
         <p class="lead">A evolução do SMS. A mesma caixa de mensagens do celular passa a receber imagem, botão de ação e a sua marca verificada, com nome, logo e cor.</p>
         <ul class="pd-big">
-          <li><b>R$ 0</b><span>pra habilitar. Você só paga os envios</span></li>
-          <li><b>30 dias</b><span>antes da campanha é o prazo seguro pra pedir</span></li>
-          <li><b>1</b><span>solicitação ativa por marca</span></li>
+          <li><b>Sender próprio</b><span>Tenha um canal exclusivo, que só você pode usar.</span></li>
+          <li><b>Grátis</b><span>Não pague nada pra habilitar sua marca.</span></li>
+          <li><b>Métrica</b><span>Saiba quem recebeu, abriu e clicou no botão.</span></li>
         </ul>
       </div>
       <div class="pd-shot reveal"><div class="stage"><div class="phone"><img class="scr on" src="../assets/tela-rcs-t.webp" alt="Mensagem RCS da LigueLead com marca verificada, imagem e botão" width="526" height="1138" loading="lazy"></div></div></div>
@@ -1320,12 +1304,9 @@
     <div class="pd-rules reveal">
       <div class="pd-rules-h"><span class="bn-band">Regras</span><h3>O que você precisa pra habilitar o RCS</h3></div>
       <div class="pd-rgrid">
-        <div><b>Logo 224 × 224 px</b><span>PNG ou JPG quadrado, com no máximo 50 KB.</span></div>
-        <div><b>Banner 1440 × 448 px</b><span>PNG ou JPG horizontal, com no máximo 200 KB.</span></div>
-        <div><b>Descrição de até 100 caracteres</b><span>explicando pra que serve o canal, mais a cor principal da marca.</span></div>
+        <div><b>Identidade da marca</b><span>Logo, banner e a cor principal, pra sua empresa aparecer com cara de canal oficial.</span></div>
         <div><b>Política de privacidade e termos de uso</b><span>publicados no seu site. Sem os dois links, a aprovação não anda.</span></div>
-        <div><b>Contatos corporativos</b><span>Telefone, e-mail e site de atendimento da empresa. Nada de contato pessoal.</span></div>
-        <div><b>Android com Google Mensagens</b><span>é onde o RCS aparece. Em outro aplicativo de SMS, a mensagem chega como SMS comum.</span></div>
+        <div><b>Contatos corporativos</b><span>Telefone, e-mail e site de atendimento da empresa.</span></div>
       </div>
       <p class="pd-tip"><b>Sem pressa no dia do disparo:</b> a aprovação depende de análise externa. Comece o processo com pelo menos 30 dias de antecedência da campanha.</p>
     </div>
@@ -1768,7 +1749,13 @@ document.documentElement.className='js';
     var elC=document.getElementById('simChars'),elP=document.getElementById('simParts'),elPL=document.getElementById('simPartsL'),
         elL=document.getElementById('simLeft'),elLL=document.getElementById('simLeftL'),al=document.getElementById('simAlerts');
     var EX={sms:'LIGUELEAD: Ana, sua aula comeca hoje as 20h. Garanta seu lugar na sala: ligue.ly/aula',
-            flash:'LIGUELEAD: a aula COMECA AGORA. Abra o link que te mandamos por SMS e entre na sala.'};
+            flash:'LIGUELEAD: a aula COMECA AGORA. Abra o link que te mandamos por SMS e entre na sala.',
+            call:'Oi, aqui é da LigueLead. Essa é uma mensagem gravada. A sua aula começa hoje, às oito da noite. O link acabou de chegar no seu SMS. Te espero lá!',
+            rcs:'Ana, a sua aula começa hoje às 20h. Toque no botão e garanta o seu lugar na sala.'};
+    var LAB={sms:'Assim o SMS chega na tela',flash:'Assim o SMS Flash abre por cima da tela',call:'Assim a ligação toca no celular',rcs:'Assim o RCS chega, com a sua marca'};
+    var elCL=document.getElementById('simCharsL'),phR=document.getElementById('simRcs'),phRM=document.getElementById('simRcsM'),phImg=document.getElementById('simImg'),playB=document.getElementById('simPlay');
+    var IMG_HOME=phImg?phImg.getAttribute('src'):'',IMG_CALL=IMG_HOME.replace('tela-inicio-t','tela-ligacao-t');
+    function stopVoice(){if('speechSynthesis' in window)window.speechSynthesis.cancel();if(playB)playB.querySelector('span').textContent='Ouvir a ligação';}
     var touched=false;
     var phF=document.getElementById('simFlash'),phD=document.getElementById('simDim'),phS=document.getElementById('simSms'),phFM=document.getElementById('simFlashM'),phSM=document.getElementById('simSmsM'),phL=document.getElementById('simPhL');
     function li(t,ok){var e=document.createElement('li');if(ok)e.className='ok';e.textContent=t;return e;}
@@ -1776,8 +1763,26 @@ document.documentElement.className='js';
       var v=ta.value,n=v.length,p=parts(n);
       elC.textContent=n;
       var fl=kind==='flash',show=v||'Sua mensagem aparece aqui.';
-      if(phF){phF.hidden=!fl;phD.hidden=!fl;phS.hidden=fl;phFM.textContent=show;phSM.textContent=show;phL.textContent=fl?'Assim o SMS Flash abre por cima da tela':'Assim o SMS chega na tela';}
+      if(phF){phF.hidden=!fl;phD.hidden=!fl;phS.hidden=kind!=='sms';phR.hidden=kind!=='rcs';phImg.src=kind==='call'?IMG_CALL:IMG_HOME;phFM.textContent=show;phSM.textContent=show;phRM.textContent=show;phL.textContent=LAB[kind];}
+      if(playB)playB.hidden=kind!=='call';
+      if(elCL)elCL.textContent='caracteres';elP.classList.remove('warn');
       al.innerHTML='';
+      if(kind==='call'){
+        var w=(v.trim().match(/\S+/g)||[]).length,sec=Math.max(1,Math.round(w/2.5)),cr=Math.ceil(sec/30);
+        elC.textContent=sec+' s';elCL.textContent='de áudio (estimativa)';
+        elP.textContent=cr;elP.classList.toggle('warn',cr>1);elPL.textContent=cr===1?'crédito por ligação atendida':'créditos por ligação atendida';
+        elL.textContent=cr*30-sec;elLL.textContent='segundos até o próximo crédito';
+        if(cr>1)al.appendChild(li('O áudio passou de 30 segundos e entra no '+cr+'º crédito por ligação atendida.'));
+        else if(sec>25)al.appendChild(li('Está perto do limite. O ideal é ficar em 25 segundos, com 5 de folga.'));
+        else al.appendChild(li('Dentro de 1 crédito, com folga.',true));
+        al.appendChild(li('A voz aqui é a do seu navegador, só pra simular. Na plataforma você usa a sua voz gravada ou uma voz de IA.',true));
+        return;
+      }
+      if(kind==='rcs'){
+        elP.textContent='1';elPL.textContent='botão de ação';elL.textContent='OK';elLL.textContent='marca verificada';
+        al.appendChild(li('No RCS a mensagem chega com o nome e o logo da sua marca, imagem e botão.',true));
+        return;
+      }
       var acc=/[À-ɏ]/.test(v),emo=/[←-⯿\u{1F000}-\u{1FAFF}]/u.test(v),
           link=/(https?:\/\/|www\.|[a-z0-9-]+\.(com|ly|br|net|io|me|app)\b)/i.test(v),
           sym=kind==='flash'?/[@%$*#&<>{}\[\]\\^~|]/.test(v):/[<>\[\]\\^~|]/.test(v);
@@ -1805,12 +1810,20 @@ document.documentElement.className='js';
       if(!al.children.length&&n>0)al.appendChild(li('Tudo certo: texto simples, dentro do limite.',true));
     }
     segs.forEach(function(b){b.addEventListener('click',function(){
-      kind=b.getAttribute('data-kind');
+      kind=b.getAttribute('data-kind');stopVoice();
       segs.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on?'true':'false');});
       if(!touched)ta.value=EX[kind];
       upS();
     });});
     ta.addEventListener('input',function(){touched=true;upS();});
+    if(playB)playB.addEventListener('click',function(){
+      if(!('speechSynthesis' in window)){al.innerHTML='';al.appendChild(li('Este navegador não consegue falar o texto. Abra no Chrome, Edge ou Safari.'));return;}
+      var sp=window.speechSynthesis;if(sp.speaking){stopVoice();return;}
+      var u=new SpeechSynthesisUtterance(ta.value||EX.call);u.lang='pt-BR';
+      var vs=sp.getVoices().filter(function(x){return /^pt(-|_)BR/i.test(x.lang);});if(vs.length)u.voice=vs[0];
+      u.onend=u.onerror=function(){playB.querySelector('span').textContent='Ouvir a ligação';};
+      playB.querySelector('span').textContent='Parar';sp.speak(u);
+    });
     /* no celular a meia tela do aparelho fica logo acima do campo de texto; a barra fixa some enquanto o simulador está na tela */
     var phBox=document.querySelector('.sim-ph'),simBox=document.querySelector('.sim-box'),simEl=document.querySelector('.sim'),mqS=window.matchMedia('(max-width:760px)');
     function placePh(){
