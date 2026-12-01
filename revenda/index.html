@@ -654,7 +654,7 @@
   @media(max-width:1240px) and (min-width:901px){.top-nav{gap:16px;font-size:14.5px}.top .wrap{gap:14px}.top .btn-sm{padding:11px 14px;font-size:13.5px}.top-nav .nav-login{padding:9px 12px;font-size:13.5px;margin-left:2px}}
   @media(max-width:1140px) and (min-width:901px){.top .wrap>.btn-sm{display:none}}
   /* ---------- página de revenda ---------- */
-  .rv h1.h2{font-size:clamp(30px,4vw,44px)}
+  .rv h1.h2{font-size:clamp(25px,3vw,34px);line-height:1.18}
   .rv-steps{list-style:none;counter-reset:rv;display:flex;flex-direction:column;gap:12px;margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
   .rv-steps li{counter-increment:rv;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;font-size:16.5px;line-height:1.45;color:var(--text)}
   .rv-steps li::before{content:counter(rv);width:30px;height:30px;border-radius:50%;background:var(--black);color:var(--teal);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
@@ -726,12 +726,14 @@
   <div class="wrap form-grid">
     <div class="form-copy reveal">
       <span class="bn-band">Revenda</span>
-      <h1 class="h2">Tem agência ou carteira de clientes? <b>Leve a LigueLead</b> <span class="t">pra eles.</span></h1>
+      <h1 class="h2">Tem agência, é dono de uma comunidade, tem um SaaS ou então tem uma metodologia e quer monetizar ainda mais? <span class="t">Torne-se um revendedor.</span></h1>
       <p class="lead">Ligação, SMS e RCS pros seus clientes com a infraestrutura da LigueLead. Responda 5 perguntas rápidas pra gente entender o seu perfil de revendedor.</p>
       <ul class="checks">
-        <li><svg><use href="#i-check"/></svg><span><b>Infraestrutura própria</b>, homologada pela ANATEL</span></li>
-        <li><svg><use href="#i-check"/></svg><span><b>Ligação, SMS, Flash e RCS</b> numa só infraestrutura</span></li>
+        <li><svg><use href="#i-check"/></svg><span><b>Empresa sólida</b>, com tecnologia e telefonia próprias, pronta pra escala</span></li>
+        <li><svg><use href="#i-check"/></svg><span><b>Preços competitivos</b> pra revenda</span></li>
+        <li><svg><use href="#i-check"/></svg><span><b>Ligação, SMS, Flash e RCS</b> numa só infraestrutura, homologada pela ANATEL</span></li>
         <li><svg><use href="#i-check"/></svg><span><b>Integração</b> com as ferramentas que os seus clientes já usam</span></li>
+        <li><svg><use href="#i-check"/></svg><span><b>Prefere só indicar?</b> Seja um afiliado e ganhe pelas indicações</span></li>
       </ul>
       <ol class="rv-steps">
         <li><span><b>Você responde o quiz.</b> Leva menos de 1 minuto.</span></li>
@@ -787,11 +789,11 @@ document.documentElement.className='js';
 
   /* ===== QUIZ: primeiro as perguntas (1 toque cada), o contato no fim ===== */
   var QUESTIONS=[
-    {k:"perfil",q:"Qual é o seu perfil?",h:"Escolha o que mais parece com o seu negócio.",o:[["Agencia de Marketing","Agência de marketing"],["Serviços","Gestor de tráfego ou consultor"],["Software/Plataforma","Software ou plataforma"],["Infoproduto","Lançador ou coprodutor"],["Outros","Outro"]]},
+    {k:"perfil",q:"Qual é o seu perfil?",h:"Escolha o que mais parece com o seu negócio.",o:[["Agencia de Marketing","Agência de marketing"],["Serviços","Gestor de tráfego ou consultor"],["Software/Plataforma","Software ou plataforma"],["Infoproduto","Lançador ou coprodutor"],["Comunidade","Dono de comunidade"],["Metodologia","Tenho uma metodologia"],["Outros","Outro"]]},
     {k:"carteira",q:"Quantos clientes ativos você atende hoje?",h:"Conte os clientes que você atende todo mês.",o:[["Nenhum ainda","Ainda não tenho clientes"],["1 a 5","De 1 a 5 clientes"],["6 a 20","De 6 a 20 clientes"],["21 a 50","De 21 a 50 clientes"],["Mais de 50","Mais de 50 clientes"]]},
     {k:"volume",q:"Somando os seus clientes, quantos contatos você movimenta por campanha?",h:"Uma média já ajuda.",o:[["Abaixo de 3k","Abaixo de 3 mil"],["3k a 5k","De 3 mil a 5 mil"],["5k a 15k","De 5 mil a 15 mil"],["15k a 50k","De 15 mil a 50 mil"],["50k a 100k","De 50 mil a 100 mil"]]},
     {k:"usa",q:"Você já usa ligação, SMS ou RCS pros seus clientes?",h:"Vale qualquer ferramenta.",o:[["Ja usa a LigueLead","Sim, já uso a LigueLead"],["Usa outra empresa","Sim, com outra empresa"],["Ainda nao usa","Ainda não, mas quero oferecer"]]},
-    {k:"modelo",q:"Como você imagina trabalhar com a LigueLead?",h:"Não precisa ter certeza agora.",o:[["Incluir no servico que ja vende","Incluir no serviço que eu já vendo"],["Indicar clientes","Indicar os meus clientes"],["Quer entender as opcoes","Quero entender as opções"]]}
+    {k:"modelo",q:"Como você imagina trabalhar com a LigueLead?",h:"Não precisa ter certeza agora.",o:[["Incluir no servico que ja vende","Incluir no serviço que eu já vendo"],["Indicar clientes","Indicar os meus clientes"],["Afiliado por indicacao","Quero ser um afiliado e ganhar pelas indicações"],["Quer entender as opcoes","Quero entender as opções"]]}
   ];
   var CONTACT_STEP=QUESTIONS.length;
   var SUBMIT_LABEL="Quero ser revendedor";
@@ -873,7 +875,7 @@ document.documentElement.className='js';
     return "INICIAL";
   }
   function revendaResumo(){
-    var P={"Agencia de Marketing":"Agência de marketing","Serviços":"Gestor de tráfego ou consultor","Software/Plataforma":"Software ou plataforma","Infoproduto":"Lançador ou coprodutor","Outros":"Outro"};
+    var P={"Agencia de Marketing":"Agência de marketing","Serviços":"Gestor de tráfego ou consultor","Software/Plataforma":"Software ou plataforma","Infoproduto":"Lançador ou coprodutor","Comunidade":"Dono de comunidade","Metodologia":"Tem metodologia","Outros":"Outro"};
     return "REVENDA | Perfil "+revendaNivel()+" | Tipo: "+(P[answers.perfil]||"")+" | Clientes ativos: "+(answers.carteira||"")+" | Contatos por campanha: "+(answers.volume||"")+" | Canais hoje: "+(answers.usa||"")+" | Modelo: "+(answers.modelo||"");
   }
 
@@ -890,7 +892,7 @@ document.documentElement.className='js';
         whatsapp:contact.digits,
         vende_pela_internet: answers.carteira==="Nenhum ainda"?"Ainda não":"Sim",
         volume_leads: answers.volume||"",
-        area_atuacao: CRM_AREA[answers.perfil]||answers.perfil||"",
+        area_atuacao: CRM_AREA[answers.perfil]||"Outros",
         dor: revendaResumo()
       },
       utmParams:{
