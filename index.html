@@ -761,17 +761,15 @@
   .bl-flow .trig .fbd p{color:var(--on-black-muted);margin-top:6px}
   .bl-flow .act{max-width:none}
   @media(max-width:640px){.bl-flow .flow{padding:14px 12px 16px}.bl-flow .act .fbd p,.bl-flow .trig .fbd p{display:none}.bl-flow .trig .fhd{padding:9px 12px 2px}.bl-flow .trig .fbd{padding:2px 12px 10px}.bl-flow .trig b{font-size:16px}.bl-flow .act .fhd{padding:7px 10px}.bl-flow .act .fbd{padding:8px 12px 10px}.bl-flow .ht{margin-bottom:0;font-size:15px}.bl-flow .fstep{padding-bottom:14px}.bl-flow .fchain .act,.bl-flow .act{margin-top:9px}.bl-flow .act::after{top:13px}.bl-flow .act::before{top:18px}}
-  /* topo com clientes */
-  .hv{position:relative;width:100%;max-width:520px;padding:9% 7% 5%}
-  .hv-ring{position:absolute;left:50%;top:52%;width:94%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid rgba(27,204,174,.28);background:radial-gradient(closest-side,rgba(27,204,174,.16),rgba(27,204,174,0) 72%)}
-  .hero-visual .hv-mock{position:relative;display:block;width:100%;max-width:none;height:auto}
-  .hero-visual .hv-p{position:absolute;width:17%;max-width:none;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid var(--teal);box-shadow:0 12px 26px -8px rgba(0,0,0,.7);background:var(--black-2)}
-  .hv-p.p1{left:1%;top:14%}
-  .hv-p.p2{left:28%;top:0;width:15%}
-  .hv-p.p3{right:22%;top:1%;width:15%}
-  .hv-p.p4{right:0;top:20%}
-  .hv-p.p5{left:3%;bottom:6%;width:15%}
-  @media(max-width:900px){.hero-visual{order:0;margin:6px 0 18px}.hv{max-width:330px}}
+  /* topo com pessoa */
+  .hero-inner{align-items:end;padding-bottom:0}
+  .hero-inner>div:first-child{padding-bottom:clamp(56px,6vw,80px)}
+  .hp{position:relative;width:100%;max-width:480px;margin:0 auto;display:flex;justify-content:center;align-items:flex-end}
+  .hp-ring{position:absolute;left:50%;bottom:6%;width:96%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border:1.5px solid rgba(27,204,174,.3);background:radial-gradient(closest-side,rgba(27,204,174,.30),rgba(27,204,174,.06) 62%,rgba(27,204,174,0) 74%)}
+  .hero-visual .hp-img{position:relative;display:block;width:88%;max-width:none;height:auto}
+  .hp-chip{position:absolute;left:0;top:34%;display:inline-flex;align-items:center;gap:8px;padding:10px 14px 9px;border-radius:99px;background:#fff;color:var(--navy);font-size:14px;font-weight:700;line-height:1;box-shadow:0 14px 30px -10px rgba(0,0,0,.7)}
+  .hp-chip svg{width:16px;height:16px;color:#fff;background:#34C759;border-radius:50%;padding:5px;box-sizing:content-box}
+  @media(max-width:900px){.hero-inner>div:first-child{padding-bottom:0}.hero-visual{order:2;margin:26px 0 0}.hp{max-width:300px}.hp-chip{font-size:12.5px;padding:8px 12px 7px;top:auto;bottom:16%;left:-6%}}
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
@@ -837,14 +835,10 @@
       </div>
     </div>
     <div class="hero-visual reveal">
-      <div class="hv">
-        <i class="hv-ring"></i>
-        <img class="hv-mock" src="assets/mockup-celulares.webp" alt="Ligação gravada, SMS Flash e SMS no celular do cliente" width="500" height="403">
-        <img class="hv-p p1" src="experts/thiago-nigro.png" alt="Thiago Nigro, cliente LigueLead" width="160" height="160">
-        <img class="hv-p p2" src="experts/erico-rocha.png" alt="Erico Rocha, cliente LigueLead" width="160" height="160">
-        <img class="hv-p p3" src="experts/bianca-andrade.png" alt="Bianca Andrade, cliente LigueLead" width="160" height="160">
-        <img class="hv-p p4" src="experts/felipe-neto.png" alt="Felipe Neto, cliente LigueLead" width="160" height="160">
-        <img class="hv-p p5" src="experts/duda-vieira.png" alt="Duda Vieira, cliente LigueLead" width="160" height="160">
+      <div class="hp">
+        <i class="hp-ring"></i>
+        <img class="hp-img" src="assets/pessoa-ligacao.webp" alt="Pessoa feliz olhando o celular ao receber uma ligação" width="1000" height="1346">
+        <span class="hp-chip"><svg aria-hidden="true"><use href="#i-num"/></svg>Ligação recebida</span>
       </div>
     </div>
   </div>
