@@ -1023,19 +1023,24 @@
   /* quem somos: notebook desktop */
   .qs-chip{display:none}
   @media(min-width:921px){
-    #sobre{overflow:hidden}
-    .qs-sobre{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:48px}
-    .qs-mock{margin-right:min(-24px,calc((100vw - var(--maxw)) / -2 - 40px))}
-    .qs-mock .note{padding:0;perspective:none}
+    .qs-mock{padding:24px 0 36px}
+    .qs-mock .note{padding:0 4% 0 6%;perspective:none;position:relative;z-index:1}
     .qs-mock .note-in{transform:none}
-    .qs-mock .note-lid{padding:12px 12px 13px;border-radius:16px 16px 0 0}
-    .qs-mock .note-base{height:16px;margin:0 -5%}
-    .qs-chip{display:flex;flex-direction:column;position:absolute;z-index:2;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px 13px;box-shadow:0 24px 44px -22px rgba(38,38,85,.45)}
-    .qs-chip b{font-size:30px;line-height:1;font-weight:700;letter-spacing:-.02em}
-    .qs-chip span{font-size:13.5px;color:var(--muted);margin-top:6px}
-    .qs-chip.c1{left:-34px;top:18%}.qs-chip.c1 b{color:#2459D6}
-    .qs-chip.c2{left:12%;bottom:-6%}.qs-chip.c2 b{color:var(--teal-ink)}
+    .qs-chip{display:flex;flex-direction:column;position:absolute;z-index:2;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px 9px;box-shadow:var(--shadow)}
+    .qs-chip b{font-size:22px;line-height:1;font-weight:700;letter-spacing:-.01em}
+    .qs-chip span{font-size:12.5px;color:var(--muted);margin-top:4px}
+    .qs-chip.c1{left:0;top:14%}.qs-chip.c1 b{color:#2459D6}
+    .qs-chip.c2{right:0;bottom:8%}.qs-chip.c2 b{color:var(--teal-ink)}
   }
+  /* quem somos: caixas no padrão */
+  .qs-trio .qs-dc{background:var(--card);border:0;border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 28px;gap:0}
+  .qs-trio .qs-dc::after{display:none}
+  .qs-icn{width:56px;height:56px;margin-bottom:18px}
+  .qs-trio .qs-dc .k{margin-bottom:8px}
+  .qs-trio .qs-dc h3{font-size:19px;line-height:1.3;margin-bottom:8px}
+  .qs-trio .qs-dc p{font-size:16px}
+  .qs-trio .qs-faz{border-radius:var(--radius);box-shadow:0 0 0 2px var(--teal),0 22px 44px -18px rgba(27,204,174,.5)}
+  @media(max-width:640px){.qs-trio .qs-dc{padding:24px 22px}}
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
@@ -1121,10 +1126,12 @@
       <div class="qs-mock reveal">
         <div class="note" role="img" aria-label="Tela de visão geral da Área do Cliente LigueLead num notebook, com total de disparos, taxa de engajamento, custos e volume diário por canal">
           <div class="note-in">
-            <div class="note-lid"><img src="../assets/ac-visao-geral.webp" alt="" width="1800" height="977" loading="lazy"></div>
+            <div class="note-lid"><img src="../assets/ac-visao-geral.webp" alt="" width="1800" height="1080" loading="lazy"></div>
             <div class="note-base"></div>
           </div>
         </div>
+        
+        
         
         <div class="qs-chip c1" aria-hidden="true"><b>226.391</b><span>disparos em 90 dias</span></div><div class="qs-chip c2" aria-hidden="true"><b>96,7%</b><span>de engajamento</span></div>
       </div>
@@ -1138,8 +1145,8 @@
         <p class="qs-dest">Sem precisar se preocupar com bloqueio de números</p>
         <p>e sem precisar gastar seu tempo com ferramentas complicadas.</p>
       </div>
-      <article class="qs-dc reveal"><span class="qs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span><span class="k">Parceria</span><h3>Mais do que um fornecedor de mensageria.</h3><p>A LigueLead é parceira de negócio, focada em desenvolver performance e gerar mais resultado para os nossos clientes.</p></article>
-      <article class="qs-dc reveal"><span class="qs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><span class="k">Internacional</span><h3>Ligação e SMS para além do Brasil.</h3><p>A mesma infraestrutura também entrega ligação e SMS para a América Latina e os Estados Unidos.</p></article>
+      <article class="qs-dc card reveal"><img class="qs-icn" src="../assets/parceria-verde.svg" alt="" loading="lazy"><span class="k">Parceria</span><h3>Mais do que um fornecedor de mensageria.</h3><p>A LigueLead é parceira de negócio, focada em desenvolver performance e gerar mais resultado para os nossos clientes.</p></article>
+      <article class="qs-dc card reveal"><img class="qs-icn" src="../assets/globo-verde.svg" alt="" loading="lazy"><span class="k">Internacional</span><h3>Ligação e SMS para além do Brasil.</h3><p>A mesma infraestrutura também entrega ligação e SMS para a América Latina e os Estados Unidos.</p></article>
     </div>
   </div>
 </section>
