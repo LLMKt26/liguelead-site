@@ -982,6 +982,25 @@
     .top-nav .nav-dd-m a:hover{background:none}
     .top-nav .nav-dd-m a.cur{background:none}
   }
+  /* quem somos: hero com fotos */
+  .qs-hero{position:relative;overflow:hidden;isolation:isolate;min-height:600px;display:flex;align-items:center}
+  .qs-hero>.wrap{width:100%}
+  .qs-hero-bg{position:absolute;top:0;bottom:0;right:0;width:48%;display:grid;grid-template-columns:repeat(3,1fr);z-index:-2}
+  .qs-hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:saturate(.85)}
+  .qs-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--black) 50%,rgba(11,11,15,.35) 60%,rgba(11,11,15,.05) 100%),linear-gradient(0deg,rgba(11,11,15,.7),transparent 40%)}
+  .qs-hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:end}
+  .qs-hero .qs-hero-t{align-self:center}
+  .qs-hero{align-items:stretch}
+  .qs-team{margin:0;justify-self:end;width:100%;max-width:330px;margin-bottom:-40px;background:#fff;border-radius:18px;padding:8px 8px 12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);transform:rotate(2deg)}
+  .qs-team img{display:block;width:100%;height:auto;border-radius:12px}
+  .qs-team figcaption{font-size:13.5px;font-weight:700;color:var(--navy);text-align:center;margin-top:10px}
+  @media(max-width:900px){
+    .qs-hero .wrap{grid-template-columns:1fr;gap:30px}
+    .qs-hero{min-height:0;display:block}
+    .qs-hero-bg{width:100%;opacity:.35}
+    .qs-hero::before{background:linear-gradient(180deg,rgba(11,11,15,.55),var(--black) 70%)}
+    .qs-team{justify-self:center;max-width:460px;margin-bottom:0;transform:none}
+  }
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
@@ -1038,8 +1057,10 @@
 </header>
 
 <!-- QUEM SOMOS -->
-<section class="pd-hero" id="quem-somos">
+<section class="pd-hero qs-hero" id="quem-somos">
+  <div class="qs-hero-bg" aria-hidden="true"><img src="../assets/qs/gabriel.webp" alt="" fetchpriority="high"><img src="../assets/qs/su.webp" alt=""><img src="../assets/qs/bea.webp" alt=""></div>
   <div class="wrap">
+   <div class="qs-hero-t">
     <span class="label dark"><svg><use href="#i-check"/></svg>Quem somos</span>
     <h1>Uma infraestrutura. Múltiplos canais. <span class="t">Cobertura total da sua audiência.</span></h1>
     <p class="lead">A LigueLead opera por múltiplos canais de comunicação direta que, combinados, garantem que sua mensagem alcance <b>em média 85% da sua base em poucos minutos</b>. Cada canal tem um papel específico e juntos, formam a Blindagem de Atenção que você precisa para vender mais.</p>
@@ -1047,6 +1068,8 @@
       <a class="btn" href="../contato/" data-goform>Fale com um especialista</a>
       <a class="link-arrow" href="../metodologia/">Conheça a metodologia<svg><use href="#i-arrow"/></svg></a>
     </div>
+  </div>
+    <figure class="qs-team"><img src="../assets/qs/time-fire.webp" width="1400" height="933" alt="Time da LigueLead reunido em frente ao Hotmart FIRE"><figcaption>O time LigueLead no Hotmart FIRE</figcaption></figure>
   </div>
 </section>
 
