@@ -1092,6 +1092,56 @@
   @keyframes fhfloat{0%,100%{transform:translate(0,0)}25%{transform:translate(6px,-9px)}50%{transform:translate(0,-14px)}75%{transform:translate(-6px,-7px)}}
   @media(prefers-reduced-motion:reduce){.fh-vis .note-in{animation:none}.fh-run path{animation-duration:18s}}
   @media(max-width:640px){.fh-vis .fh-zoom{right:8px;bottom:8px;padding:6px 10px 6px 8px;font-size:11.5px}.fh-vis .fh-zoom svg{width:14px;height:14px}.fh-run .r1{stroke-width:14}}
+  /* produtos: celulares animados */
+  .pa-ph{--sx:6.5%}
+  .pa-sub{position:absolute;left:0;right:0;top:22.6%;text-align:center;color:#fff;font:400 4.1cqw/1 -apple-system,'SF Pro Text','Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums;opacity:.92}
+  .pa-slide{position:absolute;left:14.3%;width:72.6%;top:77.4%;height:9.4%;border-radius:99px;background:rgba(8,40,44,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;transition:opacity .4s ease}
+  .pa-txt{position:absolute;left:0;right:0;padding-left:20%;text-align:center;font:400 3.9cqw/1 -apple-system,'SF Pro Text','Segoe UI',system-ui,sans-serif;background:linear-gradient(90deg,rgba(255,255,255,.55) 0%,#fff 45%,rgba(255,255,255,.55) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pashine 2.4s linear infinite;transition:opacity .3s}
+  @keyframes pashine{from{background-position:120% 0}to{background-position:-120% 0}}
+  .pa-knob{position:absolute;left:1.4cqw;width:17.1cqw;height:17.1cqw;border-radius:50%;background:#fff;color:#2BC25A;display:flex;align-items:center;justify-content:center;animation:paring 1.6s ease-out infinite;transition:transform .95s cubic-bezier(.55,.05,.25,1)}
+  .pa-knob svg{width:46%;height:46%}
+  @keyframes paring{0%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}100%{box-shadow:0 0 0 4cqw rgba(255,255,255,0)}}
+  .pa-ph.sl .pa-knob{transform:translateX(51.5cqw);animation:none}
+  .pa-ph.sl .pa-txt{opacity:0}
+  .pa-call{position:absolute;left:var(--sx);right:var(--sx);top:44%;bottom:7%;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:min-content;row-gap:6cqw;justify-items:center;align-content:start;opacity:0;transform:translateY(4%);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+  .pa-b{display:flex;flex-direction:column;align-items:center;gap:1.8cqw}
+  .pa-b i{width:15cqw;height:15cqw;border-radius:50%;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;color:#fff}
+  .pa-b svg{width:44%;height:44%}
+  .pa-b em{font:400 2.7cqw/1 -apple-system,'SF Pro Text','Segoe UI',system-ui,sans-serif;font-style:normal;color:#fff;opacity:.9}
+  .pa-end{grid-column:2;margin-top:8cqw;width:16cqw;height:16cqw;border-radius:50%;background:#EB4E3D;color:#fff;display:flex;align-items:center;justify-content:center}
+  .pa-end svg{width:46%;height:46%;transform:rotate(135deg)}
+  .pa-ph.on .pa-call{opacity:1;transform:none}
+  .pa-ph.on .pa-slide{opacity:0}
+  .pa-ph.end .pa-end{animation:paend .5s ease}
+  @keyframes paend{50%{transform:scale(.88)}}
+  .pa-notif{position:absolute;left:7.6%;width:83.5%;top:37.3%;height:auto;border-radius:4.2cqw;opacity:0;transform:translateY(-40%) scale(.94);transition:opacity .35s ease,transform .55s cubic-bezier(.2,1.4,.4,1)}
+  .pa-ph.on .pa-notif{opacity:1;transform:none}
+  .pa-ph.out .pa-notif{opacity:0;transform:translateY(-18%) scale(.97);transition:opacity .4s ease,transform .4s ease}
+  .pa-feed{position:absolute;left:6.5%;right:6.5%;top:6.2%;bottom:6.2%;border-radius:9% / 4.2%;background:#fff;overflow:hidden;display:flex;flex-direction:column;font-family:-apple-system,'SF Pro Text','Segoe UI',system-ui,sans-serif}
+  .fd-top{display:flex;flex-direction:column;gap:2.6cqw;padding:3.8cqw 6cqw 2.6cqw;border-bottom:1px solid #EEE}
+  .fd-top b{font-size:3.4cqw;font-weight:600;color:#111}
+  .fd-top em{font-style:normal;font-size:4.6cqw;font-weight:700;color:#111}
+  .fd-win{flex:1;overflow:hidden;position:relative}
+  .fd-run{display:flex;flex-direction:column;animation:fdscroll 9s linear infinite}
+  @keyframes fdscroll{to{transform:translateY(-50%)}}
+  .fd-p{display:flex;flex-direction:column;gap:2cqw;padding:3cqw 0 4cqw}
+  .fd-h{display:flex;align-items:center;gap:2.4cqw;padding:0 4cqw}
+  .fd-h i{width:7.4cqw;height:7.4cqw;border-radius:50%;background:linear-gradient(135deg,#FEDA75,#DD2A7B);box-shadow:0 0 0 .7cqw #fff inset}
+  .fd-h b{height:2.4cqw;border-radius:2cqw;background:#E4E4E8}
+  .fd-m{display:block;aspect-ratio:1/1}
+  .fd-a{display:flex;gap:3cqw;padding:0 4cqw}
+  .fd-a i{width:5cqw;height:5cqw;border-radius:1.4cqw;border:.6cqw solid #222}
+  .fd-a i:first-child{border-radius:50%}
+  .fd-l{display:block;height:2.2cqw;margin:0 4cqw;border-radius:2cqw;background:#E4E4E8;width:70%}
+  .fd-l.s{width:44%}
+  .pa-ph[data-anim="flash"].anim .flash-dim{opacity:0;transition:opacity .3s ease}
+  .pa-ph[data-anim="flash"].anim .flash{opacity:0;transform:scale(1.12);transition:opacity .25s ease,transform .35s cubic-bezier(.2,1.3,.4,1)}
+  .pa-ph[data-anim="flash"].anim.on .flash,.pa-ph[data-anim="flash"].anim.on .flash-dim{opacity:1}
+  .pa-ph[data-anim="flash"].anim.on .flash{transform:none}
+  .pa-ph[data-anim="flash"].on .fd-run{animation-play-state:paused}
+  .pa-ph:not(.anim) .pa-notif{opacity:1;transform:none}
+  .pa-ph[data-anim="flash"]:not(.anim) .fd-run{animation:none}
+  @media(prefers-reduced-motion:reduce){.pa-txt,.pa-knob,.fd-run{animation:none}}
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
@@ -1254,7 +1304,7 @@
           <li><b>Você não paga</b><span>se a pessoa não atender a ligação</span></li>
         </ul>
       </div>
-      <div class="pd-shot reveal"><div class="stage"><div class="phone"><img class="scr on" src="../assets/tela-ligacao-t.webp" alt="Ligação da LigueLead chegando no celular" width="526" height="1138"></div></div></div>
+      <div class="pd-shot reveal"><div class="stage"><div class="phone pa-ph" data-anim="call"><img class="scr on" src="../assets/tela-ligacao-base.webp" alt="Ligação da LigueLead chegando no celular" width="526" height="1138"><span class="pa-sub" aria-hidden="true">celular</span><span class="pa-slide" aria-hidden="true"><span class="pa-txt">deslize para atender</span><span class="pa-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span></span><span class="pa-call" aria-hidden="true"><span class="pa-b"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg></i><em>Silenciar</em></span><span class="pa-b"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="1.3"/><circle cx="12" cy="5" r="1.3"/><circle cx="18" cy="5" r="1.3"/><circle cx="6" cy="11" r="1.3"/><circle cx="12" cy="11" r="1.3"/><circle cx="18" cy="11" r="1.3"/><circle cx="6" cy="17" r="1.3"/><circle cx="12" cy="17" r="1.3"/><circle cx="18" cy="17" r="1.3"/></svg></i><em>Teclado</em></span><span class="pa-b"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></i><em>Viva-voz</em></span><span class="pa-b"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></i><em>Adicionar</em></span><span class="pa-b"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="12" height="11" rx="2.5"/><path d="m15 11 6-3.5v9L15 13"/></svg></i><em>FaceTime</em></span><span class="pa-b"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><em>Contatos</em></span><span class="pa-end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span></span></div></div></div>
     </div>
 
     <div class="pd-cols">
@@ -1307,7 +1357,7 @@
           <li><b>5 dígitos</b><span>remetente de número curto</span></li>
         </ul>
       </div>
-      <div class="pd-shot reveal"><div class="stage"><div class="phone"><img class="scr on" src="../assets/tela-sms-t.webp" alt="SMS da LigueLead com o link chegando na tela bloqueada" width="526" height="1138" loading="lazy"></div></div></div>
+      <div class="pd-shot reveal"><div class="stage"><div class="phone pa-ph" data-anim="sms"><img class="scr on" src="../assets/tela-sms-base.webp" alt="SMS da LigueLead com o link chegando na tela bloqueada" width="526" height="1138" loading="lazy"><img class="pa-notif" src="../assets/sms-notif.webp" alt="" width="439" height="88" loading="lazy"></div></div></div>
     </div>
 
     <div class="pd-cols">
@@ -1360,9 +1410,10 @@
           <li><b>1 por dia</b><span>é o máximo recomendado por pessoa</span></li>
         </ul>
       </div>
-      <div class="pd-shot reveal"><div class="stage"><div class="phone">
+      <div class="pd-shot reveal"><div class="stage"><div class="phone pa-ph" data-anim="flash">
         <div class="scr on">
           <img src="../assets/tela-inicio-t.webp" alt="" width="526" height="1138" loading="lazy">
+          <span class="pa-feed" aria-hidden="true"><span class="fd-top"><b>17:22</b><em>Para você</em></span><span class="fd-win"><span class="fd-run"><span class="fd-p"><span class="fd-h"><i></i><b style="width:60%"></b></span><span class="fd-m" style="background:linear-gradient(135deg,#F58529,#DD2A7B)"></span><span class="fd-a"><i></i><i></i><i></i></span><span class="fd-l"></span><span class="fd-l s"></span></span><span class="fd-p"><span class="fd-h"><i></i><b style="width:45%"></b></span><span class="fd-m" style="background:linear-gradient(135deg,#1BCCAE,#262655)"></span><span class="fd-a"><i></i><i></i><i></i></span><span class="fd-l"></span><span class="fd-l s"></span></span><span class="fd-p"><span class="fd-h"><i></i><b style="width:70%"></b></span><span class="fd-m" style="background:linear-gradient(135deg,#FEDA75,#FA7E1E)"></span><span class="fd-a"><i></i><i></i><i></i></span><span class="fd-l"></span><span class="fd-l s"></span></span><span class="fd-p"><span class="fd-h"><i></i><b style="width:52%"></b></span><span class="fd-m" style="background:linear-gradient(135deg,#8F6BFF,#4F5BD5)"></span><span class="fd-a"><i></i><i></i><i></i></span><span class="fd-l"></span><span class="fd-l s"></span></span><span class="fd-p"><span class="fd-h"><i></i><b style="width:60%"></b></span><span class="fd-m" style="background:linear-gradient(135deg,#F58529,#DD2A7B)"></span><span class="fd-a"><i></i><i></i><i></i></span><span class="fd-l"></span><span class="fd-l s"></span></span><span class="fd-p"><span class="fd-h"><i></i><b style="width:45%"></b></span><span class="fd-m" style="background:linear-gradient(135deg,#1BCCAE,#262655)"></span><span class="fd-a"><i></i><i></i><i></i></span><span class="fd-l"></span><span class="fd-l s"></span></span><span class="fd-p"><span class="fd-h"><i></i><b style="width:70%"></b></span><span class="fd-m" style="background:linear-gradient(135deg,#FEDA75,#FA7E1E)"></span><span class="fd-a"><i></i><i></i><i></i></span><span class="fd-l"></span><span class="fd-l s"></span></span><span class="fd-p"><span class="fd-h"><i></i><b style="width:52%"></b></span><span class="fd-m" style="background:linear-gradient(135deg,#8F6BFF,#4F5BD5)"></span><span class="fd-a"><i></i><i></i><i></i></span><span class="fd-l"></span><span class="fd-l s"></span></span></span></span></span>
           <div class="flash-dim"></div>
           <div class="flash" role="img" aria-label="Exemplo de SMS Flash na tela do celular">
             <div class="flash-t">SMS Flash</div>
@@ -1665,7 +1716,7 @@
     <div class="api-g">
       <article class="card pd-card reveal"><span class="rg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/><path d="m14.5 4-5 16"/></svg></span><span class="api-k">Para o seu time de tecnologia</span><h3>API da LigueLead</h3><p>O seu CRM, checkout, aplicativo ou sistema próprio dispara ligação, SMS e RCS sozinho, no momento certo da jornada.</p>
         <ul class="pd-check"><li><svg><use href="#i-check"/></svg><span><b>Integra o que não está na lista.</b> Não achou a sua ferramenta nas integrações? Liga pela API.</span></li><li><svg><use href="#i-check"/></svg><span><b>Webhook de volta.</b> Os dados do lead voltam pros seus sistemas.</span></li><li><svg><use href="#i-check"/></svg><span><b>Mesma infraestrutura.</b> Homologada pela ANATEL, com a mesma entrega do painel.</span></li></ul></article>
-      <article class="card pd-card reveal"><span class="rg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span class="api-k">Para quem usa IA no dia a dia</span><h3>MCP da LigueLead</h3><p>Conecte o Claude, o Cursor ou o seu agente de IA e peça em texto. O agente dispara por você.</p>
+      <article class="card pd-card reveal"><span class="rg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.6 11 4.1a2.9 2.9 0 0 1 4.1 4.1L9.4 13.9"/><path d="m9.5 13.8 6.2-6.2a2.9 2.9 0 0 1 4.1 4.1l-7.4 7.4a.9.9 0 0 0 0 1.3l1.5 1.5"/><path d="M13.1 6.1 7.2 12a2.9 2.9 0 0 0 4.1 4.1l5.8-5.8"/></svg></span><span class="api-k">Para quem usa IA no dia a dia</span><h3>MCP da LigueLead</h3><p>Conecte o Claude, o Cursor ou o seu agente de IA e peça em texto. O agente dispara por você.</p>
         <ul class="pd-check"><li><svg><use href="#i-check"/></svg><span><b>Envia SMS, RCS e mensagem de voz</b> com um pedido em texto.</span></li><li><svg><use href="#i-check"/></svg><span><b>Sobe o áudio da ligação</b> e cria templates de RCS: texto, card, carrossel e mídia.</span></li><li><svg><use href="#i-check"/></svg><span><b>Lista os agentes RCS</b> da sua marca antes do envio.</span></li></ul></article>
     </div>
     <div class="sec-cta reveal"><a class="btn" href="../contato/" data-goform>Quero integrar</a></div>
@@ -2189,6 +2240,29 @@ document.documentElement.className='js';
 
 
 <dialog class="fh-dlg" id="flowDlg" aria-label="Fluxo ampliado"><button type="button" class="fh-x" data-flowclose aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="fh-dlg-in"><img src="../assets/flow-print.webp" alt="Fluxo publicado no LigueLead Flow: lista de entrada, esperas com data e hora e ações de SMS, ligação e SMS Flash em sequência até o fim da jornada" width="1858" height="875"></div><p class="fh-dlg-t">Um fluxo de verdade: 12 SMS, 8 ligações e 6 SMS Flash agendados de uma vez só.</p></dialog>
+<script>
+  /* produtos: celulares animados */
+  (function(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var W=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+    var run={
+      call:async function(el){
+        var sub=el.querySelector('.pa-sub');
+        sub.textContent='celular';el.classList.remove('sl','on','end');await W(2400);
+        el.classList.add('sl');await W(1050);el.classList.add('on');
+        for(var t=0;t<=8;t++){sub.textContent='00:0'+t;await W(1000);}
+        el.classList.add('end');await W(600);sub.textContent='chamada encerrada';el.classList.remove('on');await W(300);el.classList.remove('sl','end');await W(1500);
+      },
+      sms:async function(el){el.classList.remove('on','out');await W(1400);el.classList.add('on');await W(5200);el.classList.add('out');await W(500);el.classList.remove('on');await W(400);el.classList.remove('out');await W(800);},
+      flash:async function(el){el.classList.remove('on');await W(3400);el.classList.add('on');await W(4800);el.classList.remove('on');await W(400);}
+    };
+    [].forEach.call(document.querySelectorAll('.pa-ph[data-anim]'),function(el){
+      el.classList.add('anim');var vis=false,busy=false;
+      async function loop(){if(busy)return;busy=true;while(vis){await run[el.getAttribute('data-anim')](el);}busy=false;}
+      new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)loop();},{threshold:.35}).observe(el);
+    });
+  })();
+</script>
 <script>/* flow: lupa */(function(){var d=document.getElementById("flowDlg");if(!d||!d.showModal)return;document.querySelectorAll("[data-flowzoom]").forEach(function(b){b.addEventListener("click",function(){d.showModal();});});d.querySelector("[data-flowclose]").addEventListener("click",function(){d.close();});d.addEventListener("click",function(e){if(e.target===d)d.close();});})();</script>
 </body>
 </html>
