@@ -839,6 +839,13 @@
   .cl-bol img{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 8px 20px -10px rgba(38,38,85,.4)}
   .cl-bol.pl img{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--teal)}
   @media(max-width:640px){.cl-bol{gap:16px 14px}.cl-bol img{width:68px;height:68px}}
+  /* casos: destaque */
+  .stat p b.hl{color:#fff;font-weight:700}
+  .card.stat.dest{background:var(--teal);box-shadow:0 18px 40px -16px rgba(27,204,174,.7)}
+  .card.stat.dest .n,.card.stat.dest .n .t{color:var(--black)}
+  .card.stat.dest p{color:rgba(11,11,15,.78)}
+  .card.stat.dest .who{color:var(--black);font-weight:700}
+  .stat .n.txt{font-size:clamp(30px,3vw,38px)}
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
@@ -941,9 +948,9 @@
       <h2 class="h2">Quem chega primeiro <b>fica com o pedido.</b></h2>
     </div>
     <div class="stats">
-      <div class="card stat reveal"><div class="n num">+80<span class="t">%</span></div><p>é quanto cai a chance de receber quando o cliente gera um PIX ou boleto e não paga em 3 minutos.</p><div class="who">Por isso a régua começa em 2 minutos</div></div>
-      <div class="card stat reveal"><div class="n">Todo dia</div><p>a loja liga agradecendo cada compra e manda um cupom por SMS. O cliente se sente lembrado e volta mais rápido.</p><div class="who">Loja de varejo</div></div>
-      <div class="card stat reveal"><img class="stat-ic" src="../assets/casos/vk-metrics.webp" alt="VK Metrics" width="72" height="72" loading="lazy"><div class="n num">1,95<span class="t">%</span></div><p>de conversão de quem atendeu a ligação, contra 1,04% de quem não atendeu.</p><div class="who">VK Metrics</div></div>
+      <div class="card stat dest reveal"><div class="n num">+80<span class="t">%</span></div><p>é quanto cai a chance de receber quando o cliente gera um PIX ou boleto e não paga em 3 minutos.</p><div class="who">Por isso a régua começa em 2 minutos</div></div>
+      <div class="card stat reveal"><div class="n num">+12<span class="t">%</span></div><p>nas vendas, com uma ligação agradecendo cada compra e um cupom por SMS. O cliente se sente lembrado e volta mais rápido.</p><div class="who">Atacadão do Bebê, varejo</div></div>
+      <div class="card stat reveal"><img class="stat-ic" src="../assets/casos/vk-metrics.webp" alt="VK Metrics" width="72" height="72" loading="lazy"><div class="n num">1,95<span class="t">%</span></div><p>de conversão de quem atendeu a ligação, contra 1,04% de quem não atendeu. <b class="hl">Praticamente dobramos as vendas.</b></p><div class="who">VK Metrics</div></div>
     </div>
   </div>
 </section>

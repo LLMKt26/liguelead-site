@@ -841,6 +841,13 @@
   .cl-bol img{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 8px 20px -10px rgba(38,38,85,.4)}
   .cl-bol.pl img{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--teal)}
   @media(max-width:640px){.cl-bol{gap:16px 14px}.cl-bol img{width:68px;height:68px}}
+  /* casos: destaque */
+  .stat p b.hl{color:#fff;font-weight:700}
+  .card.stat.dest{background:var(--teal);box-shadow:0 18px 40px -16px rgba(27,204,174,.7)}
+  .card.stat.dest .n,.card.stat.dest .n .t{color:var(--black)}
+  .card.stat.dest p{color:rgba(11,11,15,.78)}
+  .card.stat.dest .who{color:var(--black);font-weight:700}
+  .stat .n.txt{font-size:clamp(30px,3vw,38px)}
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
@@ -943,7 +950,7 @@
     </div>
     <div class="stats">
       <div class="card stat reveal"><div class="n num">+80<span class="t">%</span></div><p>é quanto cai a chance de vender quando o lead gera um PIX ou boleto e não paga em 3 minutos.</p><div class="who">Por isso a régua começa em 2 minutos</div></div>
-      <div class="card stat reveal"><img class="stat-ic" src="../assets/casos/vk-metrics.webp" alt="VK Metrics" width="72" height="72" loading="lazy"><div class="n num">1,95<span class="t">%</span></div><p>de conversão de quem atendeu a ligação, contra 1,04% de quem não atendeu.</p><div class="who">VK Metrics</div></div>
+      <div class="card stat reveal"><div class="n txt">Dobrou <span class="t">as vendas</span></div><p>1,95% de conversão de quem atendeu a ligação, contra 1,04% de quem não atendeu. <b class="hl">Praticamente dobramos as vendas.</b></p><div class="who">VK Metrics</div></div>
       <div class="card stat reveal"><div class="n num">R$ 5 <span class="t">&rarr;</span> R$ 1</div><p>foi a queda no custo de reativar um lead, com SMS Flash, ligação com interação e SMS.</p><div class="who">Cadu Neiva, estrategista</div></div>
     </div>
     <div class="tcar reveal">
@@ -1618,7 +1625,6 @@ document.documentElement.className='js';
   /* ===== depoimentos ===== */
   var DEPO=[
     {f:"jarmas-viter",n:"Jarmas Viter",r:"Especialista em produtos digitais",q:"Ativei uma base de ex-alunos com R$310,00 e saquei R$64.993,96."},
-    {f:"cadu-neiva",n:"Cadu Neiva",r:"Estrategista e expert",q:"Reduzi o custo de reativação do lead de R$5,00 pra menos de R$1,00."},
     {f:"gilberto-filho",n:"Gilberto Filho",r:"Estrategista",q:"As pessoas se emocionaram com a ligação e os resultados do SMS foram surpreendentes. Com a LigueLead a gente fez o faturamento de 5 dias em 15 minutos."},
     {f:"filippe-holzer",n:"Filippe Holzer",r:"Mentor e estrategista",q:"As ligações permitem que você seja lembrado de uma maneira única. Quando o lead atende, é a voz do expert, e por mais que ele saiba que é gravada, ele se sente muito importante."},
     {f:"lys-antunes",n:"Lys Antunes",r:"Expert e estrategista",q:"A ligação é uma forma de eu estar ainda mais perto do meu público e ele se sentir importante."},
