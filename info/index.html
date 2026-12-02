@@ -899,6 +899,19 @@
   .cl-bol{gap:34px 26px}
   .qs-emp ul{gap:32px 16px}
   @media(max-width:640px){.cl-bol{gap:24px 14px}.cl-bol img,.qs-emp img,.cl-bol.pl img{box-shadow:0 2px 0 var(--d,#1b1b3d),0 4px 0 var(--d,#1b1b3d),0 6px 0 var(--d,#1b1b3d),0 16px 16px -6px rgba(12,12,40,.5)!important}}
+  /* fundo escuro dos icones 3D */
+  .sec.ic3d{position:relative;overflow:hidden;color:#E9F3F1;background:radial-gradient(ellipse 60% 45% at 50% 38%,rgba(27,204,174,.10),transparent 70%),url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'><g fill='none' stroke='%231BCCAE' stroke-width='1.2'><path d='M-60 640C260 420 520 760 820 520S1260 180 1520 330' stroke-opacity='.22'/><path d='M-60 220C240 80 520 330 760 210S1180 -20 1520 110' stroke-opacity='.14'/><path d='M-60 820C300 700 640 900 980 740S1300 560 1520 640' stroke-opacity='.12'/></g></svg>") center/cover no-repeat,#0A1513!important}
+  .ic3d .label{background:rgba(255,255,255,.07);color:#E9F3F1;border:1px solid rgba(255,255,255,.08)}
+  .ic3d .label svg{color:var(--teal)}
+  .ic3d .h2{color:#fff}
+  .ic3d .h2 b{color:var(--teal)}
+  .ic3d .lead,.ic3d .sec-head p{color:#A9BDB9}
+  .ic3d .qs-emp{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.08)}
+  .ic3d .qs-emp h3{color:#E9F3F1}
+  .ic3d .qs-emp h3 span{color:var(--teal)}
+  .ic3d .cl-bol img,.ic3d .qs-emp img{filter:none}
+  .ic3d .cl-bol img,.ic3d .qs-emp img,.ic3d .cl-bol.pl img{box-shadow:0 1px 0 var(--d,#1b1b3d),0 3px 0 var(--d,#1b1b3d),0 6px 0 var(--d,#1b1b3d),0 9px 0 var(--d,#1b1b3d),0 22px 26px -6px rgba(0,0,0,.7)!important}
+  @media(max-width:640px){.ic3d .cl-bol img,.ic3d .qs-emp img,.ic3d .cl-bol.pl img{box-shadow:0 2px 0 var(--d,#1b1b3d),0 4px 0 var(--d,#1b1b3d),0 6px 0 var(--d,#1b1b3d),0 16px 18px -6px rgba(0,0,0,.7)!important}}
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
@@ -1037,7 +1050,7 @@
 </section>
 
 <!-- POSICIONAMENTO -->
-<section class="sec" id="posicionamento">
+<section class="sec ic3d" id="posicionamento">
   <div class="wrap">
     <div class="sec-head center reveal">
       <span class="label"><svg><use href="#i-check"/></svg>Posicionamento</span>
