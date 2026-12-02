@@ -1035,22 +1035,12 @@
   @media(hover:none){.experts-row:hover .experts-track{animation-play-state:running}}
   @media(max-width:720px){.experts-track{animation-duration:40s}}
   @media(max-width:920px){.chan-list.fechado .chan-visual.inline{display:none}}
-  /* ligação com IA: robô na tela */
-  .iac{background:#07110F}
-  .iac-bot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:88% 18%;z-index:0}
-  .iac::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 44%,rgba(4,10,9,.78) 66%,rgba(4,10,9,.92) 100%)}
-  .iac>*:not(.iac-bot){position:relative;z-index:1}
-  .iac .iac-tm{margin-top:3cqw;font-size:4.2cqw;text-shadow:0 1px 6px rgba(0,0,0,.6)}
   /* flow: notebook de frente com lupa */
   .fh-vis .note{perspective:none;padding:0 4% 0 6%}
   .fh-vis .note-in{transform:none}
   .fh-vis .note-lid{position:relative}
   .fh-scr{aspect-ratio:16/10;background:#fff;border-radius:3px;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .fh-vis .fh-scr img{width:100%;height:auto;border-radius:0}
-  .fh-zoom{position:absolute;right:22px;bottom:22px;display:inline-flex;align-items:center;gap:7px;padding:9px 14px 9px 11px;border:0;border-radius:99px;background:var(--black);color:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px -10px rgba(11,11,15,.6);transition:background-color .25s var(--ease),transform .25s var(--ease)}
-  .fh-zoom svg{width:18px;height:18px;color:var(--teal)}
-  .fh-zoom:hover{background:var(--purple);transform:translateY(-1px)}
-  .fh-zoom:hover svg{color:#fff}
   .fh-dlg{margin:auto;width:min(1240px,94vw);max-width:none;max-height:92vh;padding:0;border:0;border-radius:16px;background:#fff;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);overflow:hidden}
   .fh-dlg::backdrop{background:rgba(11,11,15,.72)}
   .fh-dlg-in{overflow:auto;max-height:calc(92vh - 58px);padding:18px}
@@ -1058,7 +1048,6 @@
   .fh-dlg-t{margin:0;padding:0 18px 18px;font-size:14.5px;color:var(--muted)}
   .fh-x{position:absolute;right:12px;top:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:var(--black);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
   .fh-x svg{width:20px;height:20px}
-  @media(max-width:640px){.fh-zoom{right:12px;bottom:12px;padding:7px 11px 7px 9px;font-size:12px}.fh-zoom svg{width:15px;height:15px}.fh-dlg-in{padding:14px}}
   /* produtos: ícones das regras e API/MCP */
   .rg-ic{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:var(--black);color:var(--teal);margin-bottom:18px}
   .rg-ic svg{width:24px;height:24px}
@@ -1073,6 +1062,33 @@
   @media(max-width:900px){.api-g{grid-template-columns:1fr}}
   /* produtos: ícone do RCS */
   .glance .gi-rcs svg{width:21px;height:21px}
+  /* ligação com IA: robô na tela */
+  .phone .scr img.iac-bot,.iac img.iac-bot{display:block;flex:0 0 auto;width:50%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;margin-top:16%;box-shadow:0 0 0 1.2cqw rgba(27,204,174,.35),0 0 12cqw rgba(27,204,174,.35)}
+  .iac-wave{display:flex;flex:0 0 auto;align-items:center;gap:1.4cqw;height:9cqw;margin-top:6cqw}
+  .iac-wave i{display:block;width:1.6cqw;height:30%;border-radius:2cqw;background:#1BCCAE;animation:iacw 1.1s ease-in-out infinite}
+  .iac-wave i:nth-child(2){animation-delay:-.9s}.iac-wave i:nth-child(3){animation-delay:-.7s}.iac-wave i:nth-child(4){animation-delay:-.5s}
+  .iac-wave i:nth-child(5){animation-delay:-.3s}.iac-wave i:nth-child(6){animation-delay:-.6s}.iac-wave i:nth-child(7){animation-delay:-.2s}
+  @keyframes iacw{0%,100%{height:25%}50%{height:100%}}
+  @media(prefers-reduced-motion:reduce){.iac-wave i{animation:none;height:60%}.iac-wave i:nth-child(odd){height:35%}}
+  .iac .iac-tm{margin-top:3cqw}
+  /* flow: luz correndo e notebook flutuando */
+  button.fh-scr{display:flex;width:100%;padding:0;border:0;font:inherit;cursor:zoom-in;position:relative}
+  .fh-img{position:relative;display:block;width:100%}
+  .fh-img img{display:block;width:100%;height:auto}
+  .fh-run{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+  .fh-run path{fill:none;stroke:#1BCCAE;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:url(#fhGlow);stroke-dasharray:34 966;animation:fhrun 9s linear infinite}
+  .fh-run .r2{animation-delay:-4.5s}
+  @keyframes fhrun{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+  .fh-vis .fh-zoom{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:7px;padding:8px 13px 8px 10px;border-radius:99px;background:var(--black);color:#fff;font-size:13px;font-weight:700;box-shadow:0 10px 24px -10px rgba(11,11,15,.6);transition:background-color .25s var(--ease)}
+  .fh-vis .fh-zoom svg{width:17px;height:17px;color:var(--teal)}
+  .fh-scr:hover .fh-zoom{background:var(--purple)}
+  .fh-scr:hover .fh-zoom svg{color:#fff}
+  .fh-zoom .z-m{display:none}
+  @media(hover:none){.fh-zoom .z-d{display:none}.fh-zoom .z-m{display:inline}}
+  .fh-vis .note-in{animation:fhfloat 8s ease-in-out infinite}
+  @keyframes fhfloat{0%,100%{transform:translate(0,0)}25%{transform:translate(6px,-9px)}50%{transform:translate(0,-14px)}75%{transform:translate(-6px,-7px)}}
+  @media(prefers-reduced-motion:reduce){.fh-vis .note-in{animation:none}.fh-run path{animation-duration:18s}}
+  @media(max-width:640px){.fh-vis .fh-zoom{right:8px;bottom:8px;padding:6px 10px 6px 8px;font-size:11.5px}.fh-vis .fh-zoom svg{width:14px;height:14px}.fh-run path{stroke-width:7}}
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
@@ -1496,7 +1512,7 @@
       </div>
       <div class="pd-shot reveal"><div class="stage"><div class="phone"><div class="scr on">
         <img src="../assets/tela-inicio-t.webp" alt="" width="526" height="1138" loading="lazy">
-        <div class="iac" role="img" aria-label="Exemplo de ligação com IA: tela de chamada em andamento no iPhone, com a agente de voz"><img class="iac-bot" src="../assets/ia-robo.webp" alt="" width="720" height="1273" loading="lazy"><span class="iac-st"><b>17:22</b><i></i></span><span class="iac-tm">01:24</span><span class="iac-g"><span><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg></u><em>Silenciar</em></span><span><u><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="1.9"/><circle cx="12" cy="5" r="1.9"/><circle cx="19" cy="5" r="1.9"/><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/><circle cx="5" cy="19" r="1.9"/><circle cx="12" cy="19" r="1.9"/><circle cx="19" cy="19" r="1.9"/></svg></u><em>Teclado</em></span><span><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></u><em>Viva-voz</em></span><span><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></u><em>Adicionar</em></span><span><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 10l7-4v12l-7-4"/></svg></u><em>FaceTime</em></span><span><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></u><em>Contatos</em></span></span><span class="iac-end"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 9.2c-3.6 0-6.9 1-9.3 2.900-.7.6-.9 1.600-.4 2.400l1 1.700c.4.7 1.300 1 2.100.7l2.600-1c.7-.3 1.100-.9 1.100-1.600v-1.500c1.800-.5 4-.5 5.800 0v1.500c0 .7.4 1.300 1.100 1.600l2.600 1c.8.3 1.700 0 2.100-.7l1-1.700c.5-.8.3-1.800-.4-2.400-2.400-1.900-5.700-2.900-9.300-2.900z"/></svg></span></div>
+        <div class="iac" role="img" aria-label="Exemplo de ligação com IA: tela de chamada em andamento no iPhone, com a agente de voz"><span class="iac-st"><b>17:22</b><i></i></span><img class="iac-bot" src="../assets/ia-robo.webp" alt="" width="480" height="480" loading="lazy"><span class="iac-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="iac-tm">01:24</span><span class="iac-g"><span><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg></u><em>Silenciar</em></span><span><u><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="1.9"/><circle cx="12" cy="5" r="1.9"/><circle cx="19" cy="5" r="1.9"/><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/><circle cx="5" cy="19" r="1.9"/><circle cx="12" cy="19" r="1.9"/><circle cx="19" cy="19" r="1.9"/></svg></u><em>Teclado</em></span><span><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></u><em>Viva-voz</em></span><span><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></u><em>Adicionar</em></span><span><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 10l7-4v12l-7-4"/></svg></u><em>FaceTime</em></span><span><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></u><em>Contatos</em></span></span><span class="iac-end"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 9.2c-3.6 0-6.9 1-9.3 2.900-.7.6-.9 1.600-.4 2.400l1 1.700c.4.7 1.300 1 2.100.7l2.600-1c.7-.3 1.100-.9 1.100-1.600v-1.500c1.800-.5 4-.5 5.800 0v1.500c0 .7.4 1.300 1.100 1.600l2.600 1c.8.3 1.700 0 2.100-.7l1-1.700c.5-.8.3-1.800-.4-2.400-2.400-1.900-5.700-2.900-9.300-2.900z"/></svg></span></div>
       </div></div></div></div>
     </div>
     <div class="pd-cols">
@@ -1606,7 +1622,7 @@
       <div class="fh-vis">
         <div class="note" role="img" aria-label="Tela do LigueLead Flow num notebook, com um fluxo publicado: lista de entrada, esperas com data e hora e ações de SMS, ligação e SMS Flash em sequência até o fim da jornada">
           <div class="note-in">
-            <div class="note-lid"><div class="fh-scr"><img src="../assets/flow-print.webp" alt="" width="1858" height="875" loading="lazy"></div><button type="button" class="fh-zoom" data-flowzoom aria-label="Ampliar a tela do fluxo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg><span>Ampliar</span></button></div>
+            <div class="note-lid"><button type="button" class="fh-scr" data-flowzoom aria-label="Ampliar a tela do fluxo"><span class="fh-img"><img src="../assets/flow-print.webp" alt="" width="1858" height="875" loading="lazy"><svg class="fh-run" viewBox="0 0 1858 875" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="fhGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path class="r1" d="M200 117H1190V182H62V247H1230V312H62V378H1672V443H62V508H1672V573H62V639H1672V704H62V769H1575V829H1657" pathLength="1000"/><path class="r2" d="M200 117H1190V182H62V247H1230V312H62V378H1672V443H62V508H1672V573H62V639H1672V704H62V769H1575V829H1657" pathLength="1000"/></svg></span><span class="fh-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg><span class="z-d">Clique para ampliar</span><span class="z-m">Toque para ampliar</span></span></button></div>
             <div class="note-base"></div>
           </div>
         </div>
