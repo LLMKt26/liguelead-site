@@ -1020,6 +1020,22 @@
   @media(max-width:1080px){.qs-trio{grid-template-columns:1fr 1fr}.qs-trio .qs-faz{grid-column:1 / -1}}
   @media(max-width:920px){.qs-sobre{grid-template-columns:1fr}.qs-mock .note{padding:0 6%}}
   @media(max-width:640px){.qs-trio{grid-template-columns:1fr;margin-top:40px}.qs-dc{padding:24px 20px}.qs-ic{width:52px;height:52px}.qs-ic svg{width:28px;height:28px}}
+  /* quem somos: notebook desktop */
+  .qs-chip{display:none}
+  @media(min-width:921px){
+    #sobre{overflow:hidden}
+    .qs-sobre{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:48px}
+    .qs-mock{margin-right:min(-24px,calc((100vw - var(--maxw)) / -2 - 40px))}
+    .qs-mock .note{padding:0;perspective:none}
+    .qs-mock .note-in{transform:none}
+    .qs-mock .note-lid{padding:12px 12px 13px;border-radius:16px 16px 0 0}
+    .qs-mock .note-base{height:16px;margin:0 -5%}
+    .qs-chip{display:flex;flex-direction:column;position:absolute;z-index:2;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px 13px;box-shadow:0 24px 44px -22px rgba(38,38,85,.45)}
+    .qs-chip b{font-size:30px;line-height:1;font-weight:700;letter-spacing:-.02em}
+    .qs-chip span{font-size:13.5px;color:var(--muted);margin-top:6px}
+    .qs-chip.c1{left:-34px;top:18%}.qs-chip.c1 b{color:#2459D6}
+    .qs-chip.c2{left:12%;bottom:-6%}.qs-chip.c2 b{color:var(--teal-ink)}
+  }
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
@@ -1109,6 +1125,8 @@
             <div class="note-base"></div>
           </div>
         </div>
+        
+        <div class="qs-chip c1" aria-hidden="true"><b>226.391</b><span>disparos em 90 dias</span></div><div class="qs-chip c2" aria-hidden="true"><b>96,7%</b><span>de engajamento</span></div>
       </div>
     </div>
     <div class="qs-trio">
