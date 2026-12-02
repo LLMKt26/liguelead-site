@@ -700,6 +700,14 @@
     .top-nav .nav-dd-m a:hover{background:none}
     .top-nav .nav-dd-m a.cur{background:none}
   }
+  /* celular: botão no fim, rostos girando, canal fecha */
+  .prob-cta-m{display:none}
+  @media(max-width:920px){.prob .prob-cta-d{display:none}.prob .prob-cta-m{display:flex;width:100%;justify-content:center;margin-top:0}}
+  .experts-track{animation-duration:55s}
+  @media(prefers-reduced-motion:reduce){.experts-track{animation:tk 90s linear infinite}}
+  @media(hover:none){.experts-row:hover .experts-track{animation-play-state:running}}
+  @media(max-width:720px){.experts-track{animation-duration:40s}}
+  @media(max-width:920px){.chan-list.fechado .chan-visual.inline{display:none}}
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
@@ -1090,7 +1098,7 @@ document.documentElement.className='js';
     }
     function stop(){if(timer){clearInterval(timer);timer=null;}}
     function play(){stop();if(mq.matches)return;timer=setInterval(function(){if(visible)show((cur+1)%tabs.length);},4200);}
-    tabs.forEach(function(t,k){t.addEventListener('click',function(){stop();show(k);});});
+    tabs.forEach(function(t,k){t.addEventListener('click',function(){stop();var L=t.parentNode;if(mq.matches&&k===cur&&t.classList.contains('on')){t.classList.remove('on');t.setAttribute('aria-selected','false');L.classList.add('fechado');return;}L.classList.remove('fechado');show(k);});});
     if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;},{threshold:.35}).observe($('.chan-grid'));}else{visible=true;}
     function onBp(){place();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)play();else stop();}
     if(mq.addEventListener)mq.addEventListener('change',onBp);else if(mq.addListener)mq.addListener(onBp);

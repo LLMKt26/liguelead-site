@@ -1027,6 +1027,14 @@
     .top-nav .nav-dd-m a:hover{background:none}
     .top-nav .nav-dd-m a.cur{background:none}
   }
+  /* celular: botão no fim, rostos girando, canal fecha */
+  .prob-cta-m{display:none}
+  @media(max-width:920px){.prob .prob-cta-d{display:none}.prob .prob-cta-m{display:flex;width:100%;justify-content:center;margin-top:0}}
+  .experts-track{animation-duration:55s}
+  @media(prefers-reduced-motion:reduce){.experts-track{animation:tk 90s linear infinite}}
+  @media(hover:none){.experts-row:hover .experts-track{animation-play-state:running}}
+  @media(max-width:720px){.experts-track{animation-duration:40s}}
+  @media(max-width:920px){.chan-list.fechado .chan-visual.inline{display:none}}
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
@@ -1109,6 +1117,7 @@
           <div><dt>Como chega</dt><dd>O celular toca e a pessoa ouve o seu áudio</dd></div>
           <div><dt>Tamanho</dt><dd>Ideal: áudio de <b>até 25 segundos</b></dd></div>
           <div><dt>Cobrança</dt><dd><b>1 crédito a cada 30 segundos</b>, só se a pessoa atender</dd></div>
+          <div><dt>Interação</dt><dd>Dá pra pedir que a pessoa <b>digite 1</b> pra responder</dd></div>
           <div><dt>Link</dt><dd>Não tem. Mande o link por SMS na sequência</dd></div>
           <div><dt>Horário</dt><dd>Das 8h às 22h, todos os dias</dd></div>
         </dl>
@@ -1118,8 +1127,8 @@
         <h3><span class="gi"><svg><use href="#i-sms"/></svg></span>SMS</h3>
         <dl>
           <div><dt>Como chega</dt><dd>Na caixa de mensagens, de um número curto</dd></div>
-          <div><dt>Tamanho</dt><dd><b>160 caracteres</b> por crédito</dd></div>
-          <div><dt>Cobrança</dt><dd>Por mensagem disparada. Texto longo vira mais de um SMS</dd></div>
+          <div><dt>Tamanho</dt><dd><b>160 caracteres</b> contando com o link (sem caracteres especiais)</dd></div>
+          <div><dt>Cobrança</dt><dd><b>1 crédito a cada 160 caracteres</b>, cobrado por envio</dd></div>
           <div><dt>Link</dt><dd>Clicável. Use o encurtador pra medir os cliques</dd></div>
           <div><dt>Horário</dt><dd>Qualquer horário</dd></div>
         </dl>
@@ -1128,9 +1137,9 @@
       <article class="card reveal">
         <h3><span class="gi"><svg><use href="#i-flash"/></svg></span>SMS Flash</h3>
         <dl>
-          <div><dt>Como chega</dt><dd>Abre por cima de tudo na tela, sem a pessoa tocar em nada</dd></div>
+          <div><dt>Como chega</dt><dd>Sobrepõe o aplicativo em uso com a tela desbloqueada, sem a pessoa tocar em nada</dd></div>
           <div><dt>Tamanho</dt><dd><b>Até 160 caracteres</b></dd></div>
-          <div><dt>Cobrança</dt><dd>Por mensagem disparada</dd></div>
+          <div><dt>Cobrança</dt><dd><b>1 crédito a cada 160 caracteres</b>, cobrado por envio</dd></div>
           <div><dt>Link</dt><dd><b>Não é clicável.</b> Não adianta mandar link</dd></div>
           <div><dt>Horário</dt><dd>Qualquer horário</dd></div>
         </dl>
@@ -1140,8 +1149,8 @@
         <h3><span class="gi"><svg><use href="#i-sms"/></svg></span>RCS</h3>
         <dl>
           <div><dt>Como chega</dt><dd>No aplicativo de mensagens, com a sua marca verificada</dd></div>
-          <div><dt>Formato</dt><dd><b>Imagem e botão de ação</b> na mesma mensagem</dd></div>
-          <div><dt>Cobrança</dt><dd>Por envio. A habilitação é grátis</dd></div>
+          <div><dt>Formato</dt><dd><b>Imagem, texto e botão</b> na mesma mensagem, podendo ser carrossel</dd></div>
+          <div><dt>Cobrança</dt><dd><b>Até 1.600 caracteres por 1 crédito</b>, cobrado por envio</dd></div>
           <div><dt>Métrica</dt><dd>Quem recebeu, abriu e clicou no botão</dd></div>
           <div><dt>Para começar</dt><dd>Habilitar a marca antes do primeiro envio</dd></div>
         </dl>
@@ -1150,11 +1159,11 @@
       <article class="card reveal">
         <h3><span class="gi"><svg><use href="#i-ai"/></svg></span>Ligação com IA</h3>
         <dl>
-          <div><dt>Como chega</dt><dd>O celular toca e uma voz de IA conversa com a pessoa</dd></div>
-          <div><dt>Capacidade</dt><dd><b>Várias ligações ao mesmo tempo</b>, 10 no plano Starter</dd></div>
-          <div><dt>Registro</dt><dd>Gravação, transcrição e nota de cada lead</dd></div>
-          <div><dt>Vozes</dt><dd>5 vozes prontas, com o roteiro que você escreve</dd></div>
-          <div><dt>Horário</dt><dd>24h por dia, no horário que você definir</dd></div>
+          <div><dt>Como chega</dt><dd>O celular toca e uma voz de IA conversa com a pessoa seguindo o script</dd></div>
+          <div><dt>Capacidade</dt><dd><b>Várias ligações ao mesmo tempo</b></dd></div>
+          <div><dt>Registro</dt><dd>Gravação, transcrição e score de cada lead</dd></div>
+          <div><dt>Vozes</dt><dd>5 vozes prontas pra você usar</dd></div>
+          <div><dt>Horário</dt><dd>Todos os dias, das 8h às 22h</dd></div>
         </dl>
         <a class="pd-more" href="#mais">Ver tudo da ligação com IA<svg><use href="#i-arrow"/></svg></a>
       </article>
@@ -1442,7 +1451,7 @@
         <p class="pd-tg">ALÔ: seu time só atende <span class="t">quem já quer comprar.</span></p>
         <p class="lead">A ALÔ liga para os seus leads com voz de IA, conversa, qualifica e passa para o seu time quem está pronto. Você configura em minutos, sem programador.</p>
         <ul class="pd-big">
-          <li><b>24h</b><span>por dia, todos os dias</span></li>
+          <li><b>8h às 22h</b><span>todos os dias</span></li>
           <li><b>5 vozes</b><span>prontas pra escolher</span></li>
           <li><b>10 ligações</b><span>ao mesmo tempo no plano Starter</span></li>
         </ul>
@@ -1469,7 +1478,7 @@
           <li><span><b>Suba seus contatos.</b> Importe a lista e organize por tags.</span></li>
           <li><span><b>Crie o agente.</b> Escolha a voz e escreva o roteiro. Um assistente de IA ajuda.</span></li>
           <li><span><b>Lance a campanha.</b> Defina tentativas, intervalo e horário permitido.</span></li>
-          <li><span><b>Acompanhe ao vivo.</b> Gravação, transcrição e nota de cada lead no painel.</span></li>
+          <li><span><b>Acompanhe ao vivo.</b> Gravação, transcrição e score de cada lead no painel.</span></li>
         </ol>
       </article>
     </div>
@@ -1909,7 +1918,7 @@ document.documentElement.className='js';
     }
     function stop(){if(timer){clearInterval(timer);timer=null;}}
     function play(){stop();if(mq.matches)return;timer=setInterval(function(){if(visible)show((cur+1)%tabs.length);},4200);}
-    tabs.forEach(function(t,k){t.addEventListener('click',function(){stop();show(k);});});
+    tabs.forEach(function(t,k){t.addEventListener('click',function(){stop();var L=t.parentNode;if(mq.matches&&k===cur&&t.classList.contains('on')){t.classList.remove('on');t.setAttribute('aria-selected','false');L.classList.add('fechado');return;}L.classList.remove('fechado');show(k);});});
     if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;},{threshold:.35}).observe($('.chan-grid'));}else{visible=true;}
     function onBp(){place();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)play();else stop();}
     if(mq.addEventListener)mq.addEventListener('change',onBp);else if(mq.addListener)mq.addListener(onBp);

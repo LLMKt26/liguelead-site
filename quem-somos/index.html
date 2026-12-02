@@ -1041,6 +1041,17 @@
   .qs-trio .qs-dc p{font-size:16px}
   .qs-trio .qs-faz{border-radius:var(--radius);box-shadow:0 0 0 2px var(--teal),0 22px 44px -18px rgba(27,204,174,.5)}
   @media(max-width:640px){.qs-trio .qs-dc{padding:24px 22px}}
+  /* quem somos: ícones do impacto */
+  .qs-imp-ic{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:rgba(27,204,174,.12);color:var(--teal);margin-bottom:18px}
+  .qs-imp-ic svg{width:26px;height:26px}
+  /* celular: botão no fim, rostos girando, canal fecha */
+  .prob-cta-m{display:none}
+  @media(max-width:920px){.prob .prob-cta-d{display:none}.prob .prob-cta-m{display:flex;width:100%;justify-content:center;margin-top:0}}
+  .experts-track{animation-duration:55s}
+  @media(prefers-reduced-motion:reduce){.experts-track{animation:tk 90s linear infinite}}
+  @media(hover:none){.experts-row:hover .experts-track{animation-play-state:running}}
+  @media(max-width:720px){.experts-track{animation-duration:40s}}
+  @media(max-width:920px){.chan-list.fechado .chan-visual.inline{display:none}}
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
@@ -1159,10 +1170,10 @@
       <h2 class="h2">Aumente em até 400% dos seus leads avançando pelo seu funil <span class="t">e venda muito mais com menos esforço.</span></h2>
     </div>
     <div class="qs-imp-g">
-      <div class="reveal"><h3>Reativação</h3><p>Reative listas de leads antigos com alcance direcionado</p></div>
-      <div class="reveal"><h3>Engajamento</h3><p>Blinde a atenção da sua audiência e tenha mais alcance</p></div>
-      <div class="reveal"><h3>Vendas</h3><p>Vende mais quem se comunica melhor</p></div>
-      <div class="reveal"><h3>Recuperação</h3><p>Pare de deixar dinheiro na mesa</p></div>
+      <div class="reveal"><span class="qs-imp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/></svg></span><h3>Reativação</h3><p>Reative listas de leads antigos com alcance direcionado</p></div>
+      <div class="reveal"><span class="qs-imp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Engajamento</h3><p>Blinde a atenção da sua audiência e tenha mais alcance</p></div>
+      <div class="reveal"><span class="qs-imp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></span><h3>Vendas</h3><p>Vende mais quem se comunica melhor</p></div>
+      <div class="reveal"><span class="qs-imp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg></span><h3>Recuperação</h3><p>Pare de deixar dinheiro na mesa</p></div>
     </div>
   </div>
 </section>
@@ -1172,9 +1183,9 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="label"><svg><use href="#i-lock"/></svg>Segurança e compliance</span>
-      <h2 class="h2">Homologada pela ANATEL. Tecnologia própria. <span class="t">5 camadas de segurança.</span></h2>
+      <h2 class="h2">Tecnologia própria <span class="t">homologada pela ANATEL.</span></h2>
     </div>
-    <p class="seg5-t reveal">As 5 camadas de segurança que protegem a sua operação:</p>
+    <p class="seg5-t reveal">As 5 camadas de segurança que protegem a sua operação</p>
     <div class="seg5">
       <article class="card reveal"><span class="k">Camada 1</span><h3>ANATEL</h3><p>Operação 100% regulamentada. Cada número, cada rota, cada SMS dentro da conformidade nacional.</p></article>
       <article class="card reveal"><span class="k">Camada 2</span><h3>Anti-fraude</h3><p>Validação de conteúdo antes do envio. Filtros de blocklist. Prevenção de uso indevido da base.</p></article>
@@ -1506,7 +1517,7 @@ document.documentElement.className='js';
     }
     function stop(){if(timer){clearInterval(timer);timer=null;}}
     function play(){stop();if(mq.matches)return;timer=setInterval(function(){if(visible)show((cur+1)%tabs.length);},4200);}
-    tabs.forEach(function(t,k){t.addEventListener('click',function(){stop();show(k);});});
+    tabs.forEach(function(t,k){t.addEventListener('click',function(){stop();var L=t.parentNode;if(mq.matches&&k===cur&&t.classList.contains('on')){t.classList.remove('on');t.setAttribute('aria-selected','false');L.classList.add('fechado');return;}L.classList.remove('fechado');show(k);});});
     if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;},{threshold:.35}).observe($('.chan-grid'));}else{visible=true;}
     function onBp(){place();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)play();else stop();}
     if(mq.addEventListener)mq.addEventListener('change',onBp);else if(mq.addListener)mq.addListener(onBp);
