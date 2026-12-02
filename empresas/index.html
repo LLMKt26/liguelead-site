@@ -1420,6 +1420,26 @@ document.documentElement.className='js';
       {m:"Antes da renovação",a:[{c:"S",t:"Uma condição pra ficar",d:"Perto do vencimento do plano, o SMS leva uma condição de renovação. É a última chance antes do cancelamento."}]}
     ]}
   ];
+  /* como usar: só 2 pontos de contato */
+  (function(){
+    if(/[?&]completo=1/.test(location.search))return;
+    var cnt=function(arr){return (arr||[]).reduce(function(t,x){return t+(x.a&&x.a.length?x.a.length:0);},0);};
+    STRATS.forEach(function(s){
+      if(s.cols){
+        var tot=cnt(s.cols)+cnt(s.rest);
+        s.cols=s.cols.map(function(c){return {m:c.m,a:c.a.slice(0,1)};});
+        s.hid=tot-cnt(s.cols);
+      } else {
+        var tot=cnt(s.steps)+cnt(s.rest),left=2,vis=[];
+        for(var i=0;i<s.steps.length&&left>0;i++){
+          var st=s.steps[i];
+          if(!st.a){vis.push(st);continue;}
+          var c={};for(var k in st)c[k]=st[k];c.a=st.a.slice(0,left);left-=c.a.length;vis.push(c);
+        }
+        s.steps=vis;s.n=vis.length+2;s.hid=tot-cnt(vis);
+      }
+    });
+  })();
   (function(){
     var nav=$('#howNav'),card=$('#howCard'),alertBox=$('#howAlert');if(!nav||!card)return;
     var NOTE=alertBox?alertBox.innerHTML:'';if(alertBox)alertBox.parentNode.removeChild(alertBox);
@@ -1456,14 +1476,14 @@ document.documentElement.className='js';
         if(FULL&&s.rest){h+='<div class="fcols">'+s.cols.map(function(c,i){return col(c,i);}).join('')+s.rest.map(function(c,i){return col(c,s.cols.length+i,true);}).join('')+'</div>';}
         else h+='<div class="fcols">'+s.cols.map(function(c,i){return col(c,i);}).join('')+
           '<div class="how-locked side" style="grid-column:span '+rest+'"><div class="blur" aria-hidden="true"><div class="fcol">'+trig({m:'Régua travada',a:[1]},2,'Régua 03')+act(FAKE)+act(FAKE)+'</div></div>'+
-          lock('Faltam '+rest+' réguas: cartão recusado e oferta de downsell, com o canal e o horário de cada ação.')+'</div></div>';
+          lock('Mais <b>'+s.hid+' pontos de contato</b> mostram a jornada completa, com o canal, o horário e a mensagem de cada um.')+'</div></div>';
       } else {
         var v=s.steps.length,left=s.n-v,f='';
         h+=s.steps.map(step).join('');
         if(FULL&&s.rest){h+=CUT+s.rest.map(function(x,i){return step(x,v+i);}).join('');}
         else{
         for(var i=v;i<Math.min(s.n,v+2);i++)f+=fake(i);
-        h+='<div class="how-locked"><div class="blur" aria-hidden="true">'+f+'</div>'+lock((left===1?'Falta 1 etapa':'Faltam '+left+' etapas')+' deste fluxo, com o canal, o horário e a mensagem de cada uma.')+'</div>';
+        h+='<div class="how-locked"><div class="blur" aria-hidden="true">'+f+'</div>'+lock('Mais <b>'+s.hid+' pontos de contato</b> mostram a jornada completa, com o canal, o horário e a mensagem de cada um.')+'</div>';
         }
       }
       h+='</div>';
