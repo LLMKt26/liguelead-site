@@ -1003,6 +1003,30 @@
   .nvs-in i{width:7.5cqw;height:7.5cqw;border-radius:50%;background:#E9E9EB;color:#55555C;font-style:normal;font-size:5.4cqw;line-height:1;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
   .nvs-in em{flex:1;font-style:normal;border:1px solid #D1D1D6;border-radius:99px;padding:1.8cqw 3.4cqw;text-align:left}
   .nvs-in+.nvs-c,.nvs-c{margin-top:0}
+  /* menu: nichos de atuação */
+  .nav-dd{position:relative;padding:10px 0;margin:-10px 0}
+  .nav-dd-b{display:flex;align-items:center;gap:6px;white-space:nowrap;font:inherit;color:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:6px 0;cursor:pointer;transition:border-color .3s var(--ease)}
+  .nav-dd-b:hover,.nav-dd-b.cur{border-bottom-color:var(--teal)}
+  .nav-dd-b svg{width:11px;height:11px;transition:transform .25s var(--ease)}
+  .nav-dd.open .nav-dd-b svg{transform:rotate(180deg)}
+  .nav-dd-m{position:absolute;top:100%;left:-14px;z-index:80;display:none;flex-direction:column;min-width:230px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 22px 40px -18px rgba(38,38,85,.3)}
+  .nav-dd.open .nav-dd-m{display:flex}
+  .top-nav>a{white-space:nowrap}
+  .top .wrap{max-width:1400px}
+  @media(max-width:1500px) and (min-width:901px){.top-nav{gap:12px;font-size:14px}.top .btn-sm{padding:11px 14px;font-size:13.5px}.top-nav .nav-login{padding:8px 10px;font-size:13px;margin-left:2px}}
+  @media(max-width:1230px) and (min-width:901px){.top .wrap>.btn-sm{display:none}}
+  @media(hover:hover) and (min-width:901px){.nav-dd:hover .nav-dd-m{display:flex}.nav-dd:hover .nav-dd-b svg{transform:rotate(180deg)}}
+  .top-nav .nav-dd-m a{padding:10px 12px;border:0;border-radius:8px;white-space:nowrap;transition:background-color .2s}
+  .top-nav .nav-dd-m a:hover,.top-nav .nav-dd-m a.cur{background:var(--teal-soft);color:var(--teal-ink)}
+  @media(max-width:900px){
+    .nav-dd{padding:0;margin:0;border-bottom:1px solid var(--line)}
+    .nav-dd-b{width:100%;justify-content:space-between;padding:15px 0;border:0}
+    .nav-dd-b svg{width:13px;height:13px}
+    .nav-dd-m{position:static;min-width:0;padding:0 0 10px 14px;border:0;border-radius:0;box-shadow:none;background:none}
+    .top-nav .nav-dd-m a{padding:11px 0;font-size:16px}
+    .top-nav .nav-dd-m a:hover{background:none}
+    .top-nav .nav-dd-m a.cur{background:none}
+  }
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
@@ -1035,6 +1059,16 @@
     <a class="logo" href="../" aria-label="LigueLead"><img src="../assets/logo-ll.webp" alt="LigueLead" width="93" height="30"></a>
     <nav class="top-nav" id="topNav" aria-label="Páginas">
       <a href="../">Home</a>
+      <div class="nav-dd">
+        <button type="button" class="nav-dd-b" aria-expanded="false" aria-controls="navNichos">Nichos de atuação<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dd-m" id="navNichos">
+          <a href="../info/">Infoprodutores</a>
+          <a href="../dr/">Direct response</a>
+          <a href="../ecommerce/">E-commerce</a>
+          <a href="../empresas/">Empresas</a>
+          <a href="../enterprise/">Enterprise</a>
+        </div>
+      </div>
       <a href="../quem-somos/">Quem somos</a>
       <a href="../produtos/" class="cur" aria-current="page">Produtos</a>
       <a href="../clientes/">Clientes</a>
@@ -2056,6 +2090,16 @@ document.documentElement.className='js';
     }
     setTimeout(function(){els.forEach(reveal);},2500);
   })();
+})();
+</script>
+<script>
+/* menu: nichos de atuação */
+(function(){
+  var d=document.querySelector('.nav-dd');if(!d)return;var b=d.querySelector('.nav-dd-b');
+  function set(o){d.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}
+  b.addEventListener('click',function(e){e.stopPropagation();set(!d.classList.contains('open'));});
+  document.addEventListener('click',function(e){if(!d.contains(e.target))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
 })();
 </script>
 </body>
