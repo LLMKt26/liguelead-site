@@ -1035,6 +1035,42 @@
   @media(hover:none){.experts-row:hover .experts-track{animation-play-state:running}}
   @media(max-width:720px){.experts-track{animation-duration:40s}}
   @media(max-width:920px){.chan-list.fechado .chan-visual.inline{display:none}}
+  /* ligação com IA: robô na tela */
+  .iac{background:#07110F}
+  .iac-bot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:88% 18%;z-index:0}
+  .iac::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 44%,rgba(4,10,9,.78) 66%,rgba(4,10,9,.92) 100%)}
+  .iac>*:not(.iac-bot){position:relative;z-index:1}
+  .iac .iac-tm{margin-top:3cqw;font-size:4.2cqw;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  /* flow: notebook de frente com lupa */
+  .fh-vis .note{perspective:none;padding:0 4% 0 6%}
+  .fh-vis .note-in{transform:none}
+  .fh-vis .note-lid{position:relative}
+  .fh-scr{aspect-ratio:16/10;background:#fff;border-radius:3px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .fh-vis .fh-scr img{width:100%;height:auto;border-radius:0}
+  .fh-zoom{position:absolute;right:22px;bottom:22px;display:inline-flex;align-items:center;gap:7px;padding:9px 14px 9px 11px;border:0;border-radius:99px;background:var(--black);color:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px -10px rgba(11,11,15,.6);transition:background-color .25s var(--ease),transform .25s var(--ease)}
+  .fh-zoom svg{width:18px;height:18px;color:var(--teal)}
+  .fh-zoom:hover{background:var(--purple);transform:translateY(-1px)}
+  .fh-zoom:hover svg{color:#fff}
+  .fh-dlg{margin:auto;width:min(1240px,94vw);max-width:none;max-height:92vh;padding:0;border:0;border-radius:16px;background:#fff;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);overflow:hidden}
+  .fh-dlg::backdrop{background:rgba(11,11,15,.72)}
+  .fh-dlg-in{overflow:auto;max-height:calc(92vh - 58px);padding:18px}
+  .fh-dlg-in img{display:block;width:1858px;max-width:none;height:auto}
+  .fh-dlg-t{margin:0;padding:0 18px 18px;font-size:14.5px;color:var(--muted)}
+  .fh-x{position:absolute;right:12px;top:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:var(--black);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .fh-x svg{width:20px;height:20px}
+  @media(max-width:640px){.fh-zoom{right:12px;bottom:12px;padding:7px 11px 7px 9px;font-size:12px}.fh-zoom svg{width:15px;height:15px}.fh-dlg-in{padding:14px}}
+  /* produtos: ícones das regras e API/MCP */
+  .rg-ic{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:var(--black);color:var(--teal);margin-bottom:18px}
+  .rg-ic svg{width:24px;height:24px}
+  .pd.alt .pd-gen .pd-card{background:#fff}
+  .api-g{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .api-g .rg-ic{width:56px;height:56px;border-radius:14px;background:var(--black);color:var(--teal)}
+  .api-g .rg-ic svg{width:28px;height:28px}
+  .api-k{display:block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-ink);margin-bottom:8px}
+  .api-g .pd-card h3{margin-bottom:10px}
+  .api-g .pd-card>p{margin-bottom:20px}
+  #api .sec-head .pd-k{margin-bottom:16px}
+  @media(max-width:900px){.api-g{grid-template-columns:1fr}}
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
@@ -1458,7 +1494,7 @@
       </div>
       <div class="pd-shot reveal"><div class="stage"><div class="phone"><div class="scr on">
         <img src="../assets/tela-inicio-t.webp" alt="" width="526" height="1138" loading="lazy">
-        <div class="iac" role="img" aria-label="Exemplo de ligação com IA: tela de chamada em andamento no iPhone, com a Roberta"><span class="iac-st"><b>17:22</b><i></i></span><span class="iac-nm">Roberta</span><span class="iac-sub">celular</span><span class="iac-tm">01:24</span><span class="iac-g"><span><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg></u><em>Silenciar</em></span><span><u><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="1.9"/><circle cx="12" cy="5" r="1.9"/><circle cx="19" cy="5" r="1.9"/><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/><circle cx="5" cy="19" r="1.9"/><circle cx="12" cy="19" r="1.9"/><circle cx="19" cy="19" r="1.9"/></svg></u><em>Teclado</em></span><span><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></u><em>Viva-voz</em></span><span><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></u><em>Adicionar</em></span><span><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 10l7-4v12l-7-4"/></svg></u><em>FaceTime</em></span><span><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></u><em>Contatos</em></span></span><span class="iac-end"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 9.2c-3.6 0-6.9 1-9.3 2.900-.7.6-.9 1.600-.4 2.400l1 1.700c.4.7 1.300 1 2.100.7l2.600-1c.7-.3 1.100-.9 1.100-1.600v-1.500c1.800-.5 4-.5 5.800 0v1.500c0 .7.4 1.300 1.100 1.600l2.600 1c.8.3 1.700 0 2.100-.7l1-1.700c.5-.8.3-1.800-.4-2.400-2.400-1.900-5.700-2.900-9.300-2.900z"/></svg></span></div>
+        <div class="iac" role="img" aria-label="Exemplo de ligação com IA: tela de chamada em andamento no iPhone, com a agente de voz"><img class="iac-bot" src="../assets/ia-robo.webp" alt="" width="720" height="1273" loading="lazy"><span class="iac-st"><b>17:22</b><i></i></span><span class="iac-tm">01:24</span><span class="iac-g"><span><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg></u><em>Silenciar</em></span><span><u><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="1.9"/><circle cx="12" cy="5" r="1.9"/><circle cx="19" cy="5" r="1.9"/><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/><circle cx="5" cy="19" r="1.9"/><circle cx="12" cy="19" r="1.9"/><circle cx="19" cy="19" r="1.9"/></svg></u><em>Teclado</em></span><span><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></u><em>Viva-voz</em></span><span><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></u><em>Adicionar</em></span><span><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 10l7-4v12l-7-4"/></svg></u><em>FaceTime</em></span><span><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></u><em>Contatos</em></span></span><span class="iac-end"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 9.2c-3.6 0-6.9 1-9.3 2.900-.7.6-.9 1.600-.4 2.400l1 1.700c.4.7 1.300 1 2.100.7l2.600-1c.7-.3 1.100-.9 1.100-1.600v-1.500c1.800-.5 4-.5 5.800 0v1.500c0 .7.4 1.300 1.100 1.600l2.600 1c.8.3 1.700 0 2.100-.7l1-1.700c.5-.8.3-1.800-.4-2.400-2.400-1.900-5.700-2.900-9.300-2.900z"/></svg></span></div>
       </div></div></div></div>
     </div>
     <div class="pd-cols">
@@ -1555,8 +1591,8 @@
     <div class="flowhero reveal">
       <div class="fh-copy">
         <span class="pd-k">07</span>
-        <h2 class="h2">LigueLead Flow: <b>a régua</b> <span class="t">roda sozinha.</span></h2>
-        <p>Fluxos automatizados que combinam voz e SMS em sequências inteligentes. Você desenha uma vez e cada lead percorre o caminho certo, na hora certa.</p>
+        <h2 class="h2">LigueLead Flow: <b>a régua de comunicação</b> <span class="t">roda sozinha.</span></h2>
+        <p>Fluxos automatizados que combinam <b>ligação e SMS</b> em sequências inteligentes. Você desenha uma vez e cada lead percorre o caminho certo, conforme o avanço no funil.</p>
         <ul class="fh-pts">
           <li><svg><use href="#i-check"/></svg><span><b>Gatilho de entrada:</b> o lead entra por uma tag ou por uma integração.</span></li>
           <li><svg><use href="#i-check"/></svg><span><b>Ações:</b> ligação, SMS e SMS Flash disparam sozinhos.</span></li>
@@ -1568,7 +1604,7 @@
       <div class="fh-vis">
         <div class="note" role="img" aria-label="Tela do LigueLead Flow num notebook, com um fluxo publicado: lista de entrada, esperas com data e hora e ações de SMS, ligação e SMS Flash em sequência até o fim da jornada">
           <div class="note-in">
-            <div class="note-lid"><img src="../assets/flow-print.webp" alt="" width="1858" height="875" loading="lazy"></div>
+            <div class="note-lid"><div class="fh-scr"><img src="../assets/flow-print.webp" alt="" width="1858" height="875" loading="lazy"></div><button type="button" class="fh-zoom" data-flowzoom aria-label="Ampliar a tela do fluxo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg><span>Ampliar</span></button></div>
             <div class="note-base"></div>
           </div>
         </div>
@@ -1597,20 +1633,38 @@
   </div>
 </section>
 
+<!-- API e MCP -->
+<section class="sec pd" id="api">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="pd-k">08</span>
+      <h2 class="h2">API e MCP: <b>a LigueLead dentro</b> <span class="t">do seu sistema.</span></h2>
+      <p class="lead">Pra quem quer disparar sem abrir o painel: o seu sistema ou o seu agente de IA conversa direto com a LigueLead.</p>
+    </div>
+    <div class="api-g">
+      <article class="card pd-card reveal"><span class="rg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/><path d="m14.5 4-5 16"/></svg></span><span class="api-k">Para o seu time de tecnologia</span><h3>API da LigueLead</h3><p>O seu CRM, checkout, aplicativo ou sistema próprio dispara ligação, SMS e RCS sozinho, no momento certo da jornada.</p>
+        <ul class="pd-check"><li><svg><use href="#i-check"/></svg><span><b>Integra o que não está na lista.</b> Não achou a sua ferramenta nas integrações? Liga pela API.</span></li><li><svg><use href="#i-check"/></svg><span><b>Webhook de volta.</b> Os dados do lead voltam pros seus sistemas.</span></li><li><svg><use href="#i-check"/></svg><span><b>Mesma infraestrutura.</b> Homologada pela ANATEL, com a mesma entrega do painel.</span></li></ul></article>
+      <article class="card pd-card reveal"><span class="rg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span class="api-k">Para quem usa IA no dia a dia</span><h3>MCP da LigueLead</h3><p>Conecte o Claude, o Cursor ou o seu agente de IA e peça em texto. O agente dispara por você.</p>
+        <ul class="pd-check"><li><svg><use href="#i-check"/></svg><span><b>Envia SMS, RCS e mensagem de voz</b> com um pedido em texto.</span></li><li><svg><use href="#i-check"/></svg><span><b>Sobe o áudio da ligação</b> e cria templates de RCS: texto, card, carrossel e mídia.</span></li><li><svg><use href="#i-check"/></svg><span><b>Lista os agentes RCS</b> da sua marca antes do envio.</span></li></ul></article>
+    </div>
+    <div class="sec-cta reveal"><a class="btn" href="../contato/" data-goform>Quero integrar</a></div>
+  </div>
+</section>
+
 <!-- regras gerais -->
-<section class="sec pd" id="regras">
+<section class="sec pd alt" id="regras">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="label"><svg><use href="#i-check"/></svg>Regras gerais</span>
       <h2 class="h2">O que vale <b>pra todos os canais.</b></h2>
     </div>
     <div class="pd-gen">
-      <article class="card pd-card reveal"><h3>Blocklist protege a sua base</h3><p>Quem está na blocklist sai do envio automaticamente, sem consumir crédito. O contato entra por pedido de descadastro, por adição manual ou quando a operadora rejeita o número.</p></article>
-      <article class="card pd-card reveal"><h3>Template: escreva uma vez, use sempre</h3><p>O template guarda o tipo e o conteúdo da mensagem. A cada envio você só escolhe o público, a campanha e o horário. O tipo do template não muda depois de salvo.</p></article>
-      <article class="card pd-card reveal"><h3>Público por tags, sem repetição</h3><p>Você pode somar várias tags no mesmo envio. Se o lead estiver em mais de uma, ele recebe uma mensagem só.</p></article>
-      <article class="card pd-card reveal"><h3>Janela de horário</h3><p>Todo envio tem horário de início e horário limite. O que não rodou até o limite continua no dia seguinte, dentro da mesma janela.</p></article>
-      <article class="card pd-card reveal"><h3>Teste antes de escalar</h3><p>Template novo? Dispare primeiro pra uma tag pequena, com 10 a 20 contatos seus, e confira se tudo chega como você espera.</p></article>
-      <article class="card pd-card reveal"><h3>Campanhas organizam o resultado</h3><p>Cada envio fica dentro de uma campanha. Depois, o relatório mostra o desempenho de tudo que fez parte da mesma ação.</p></article>
+      <article class="card pd-card reveal"><span class="rg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5M22 8l-5 5"/></svg></span><h3>Blocklist protege a sua base</h3><p>Quem está na blocklist sai do envio automaticamente, sem consumir crédito. O contato entra por pedido de descadastro, por adição manual ou quando a operadora rejeita o número.</p></article>
+      <article class="card pd-card reveal"><span class="rg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg></span><h3>Template: escreva uma vez, use sempre</h3><p>O template guarda o tipo e o conteúdo da mensagem. A cada envio você só escolhe o público, a campanha e o horário. O tipo do template não muda depois de salvo.</p></article>
+      <article class="card pd-card reveal"><span class="rg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><h3>Público por tags, sem repetição</h3><p>Você pode somar várias tags no mesmo envio. Se o lead estiver em mais de uma, ele recebe uma mensagem só.</p></article>
+      <article class="card pd-card reveal"><span class="rg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><h3>Janela de horário</h3><p>Todo envio tem horário de início e horário limite. O que não rodou até o limite continua no dia seguinte, dentro da mesma janela.</p></article>
+      <article class="card pd-card reveal"><span class="rg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></svg></span><h3>Teste antes de escalar</h3><p>Template novo? Dispare primeiro pra uma tag pequena, com 10 a 20 contatos seus, e confira se tudo chega como você espera.</p></article>
+      <article class="card pd-card reveal"><span class="rg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span><h3>Campanhas organizam o resultado</h3><p>Cada envio fica dentro de uma campanha. Depois, o relatório mostra o desempenho de tudo que fez parte da mesma ação.</p></article>
     </div>
     <div class="sec-cta reveal"><a class="btn" href="../contato/" data-goform>Fale com um especialista</a></div>
   </div>
@@ -2111,5 +2165,9 @@ document.documentElement.className='js';
   document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
 })();
 </script>
+
+
+<dialog class="fh-dlg" id="flowDlg" aria-label="Fluxo ampliado"><button type="button" class="fh-x" data-flowclose aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="fh-dlg-in"><img src="../assets/flow-print.webp" alt="Fluxo publicado no LigueLead Flow: lista de entrada, esperas com data e hora e ações de SMS, ligação e SMS Flash em sequência até o fim da jornada" width="1858" height="875"></div><p class="fh-dlg-t">Um fluxo de verdade: 12 SMS, 8 ligações e 6 SMS Flash agendados de uma vez só.</p></dialog>
+<script>/* flow: lupa */(function(){var d=document.getElementById("flowDlg");if(!d||!d.showModal)return;document.querySelectorAll("[data-flowzoom]").forEach(function(b){b.addEventListener("click",function(){d.showModal();});});d.querySelector("[data-flowclose]").addEventListener("click",function(){d.close();});d.addEventListener("click",function(e){if(e.target===d)d.close();});})();</script>
 </body>
 </html>
