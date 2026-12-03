@@ -1168,6 +1168,8 @@
   .pa-ph[data-anim="flash"].anim.on .flash{transform:none}
   .pa-ph:not(.anim) .pa-notif{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){.pa-txt,.pa-knob{animation:none}}
+  /* resumo: titulo e apoio numa linha */
+  @media(min-width:900px){#resumo .sec-head{display:grid;grid-template-columns:auto 1fr;column-gap:48px;align-items:end;max-width:none;margin-bottom:36px}#resumo .sec-head .label{grid-column:1/-1;justify-self:start}#resumo .sec-head .h2{white-space:nowrap;margin:0}#resumo .sec-head .lead{margin:0 0 .35em;max-width:none;font-size:17px}#resumo{padding-top:clamp(40px,4vw,56px)}#resumo .sec-head{margin-bottom:28px}}
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
@@ -1215,10 +1217,10 @@
         </div>
       </div>
       <a href="../revenda/">Revenda</a>
-      <a href="../contato/">Contato</a>
+      <a href="../#contato">Contato</a>
       <a class="nav-login" href="https://areadocliente.liguelead.app.br/login" target="_blank" rel="noopener">Acessar plataforma</a>
     </nav>
-    <a class="btn btn-sm" href="../contato/" data-goform>Fale com um especialista</a>
+    <a class="btn btn-sm" href="../#contato" data-goform>Fale com um especialista</a>
     <button type="button" class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="topNav"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -1745,7 +1747,7 @@
       <article class="card pd-card reveal"><span class="rg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.6 11 4.1a2.9 2.9 0 0 1 4.1 4.1L9.4 13.9"/><path d="m9.5 13.8 6.2-6.2a2.9 2.9 0 0 1 4.1 4.1l-7.4 7.4a.9.9 0 0 0 0 1.3l1.5 1.5"/><path d="M13.1 6.1 7.2 12a2.9 2.9 0 0 0 4.1 4.1l5.8-5.8"/></svg></span><span class="api-k">Para quem usa IA no dia a dia</span><h3>MCP da LigueLead</h3><p>Conecte o Claude, o Cursor ou o seu agente de IA e peça em texto. O agente dispara por você.</p>
         <ul class="pd-check"><li><svg><use href="#i-check"/></svg><span><b>Envia SMS, RCS e mensagem de voz</b> com um pedido em texto.</span></li><li><svg><use href="#i-check"/></svg><span><b>Sobe o áudio da ligação</b> e cria templates de RCS: texto, card, carrossel e mídia.</span></li><li><svg><use href="#i-check"/></svg><span><b>Lista os agentes RCS</b> da sua marca antes do envio.</span></li></ul></article>
     </div>
-    <div class="sec-cta reveal"><a class="btn" href="../contato/" data-goform>Quero integrar</a></div>
+    <div class="sec-cta reveal"><a class="btn" href="../#contato" data-goform>Quero integrar</a></div>
   </div>
 </section>
 
@@ -1764,7 +1766,7 @@
       <article class="card pd-card reveal"><span class="rg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></svg></span><h3>Teste antes de escalar</h3><p>Template novo? Dispare primeiro pra uma tag pequena, com 10 a 20 contatos seus, e confira se tudo chega como você espera.</p></article>
       <article class="card pd-card reveal"><span class="rg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span><h3>Campanhas organizam o resultado</h3><p>Cada envio fica dentro de uma campanha. Depois, o relatório mostra o desempenho de tudo que fez parte da mesma ação.</p></article>
     </div>
-    <div class="sec-cta reveal"><a class="btn" href="../contato/" data-goform>Fale com um especialista</a></div>
+    <div class="sec-cta reveal"><a class="btn" href="../#contato" data-goform>Fale com um especialista</a></div>
   </div>
 </section>
 
@@ -1774,7 +1776,7 @@
   <div class="wrap">
     <h2 class="h2 reveal">Quem lembra o cliente primeiro, <span class="t">vende mais.</span></h2>
     <p class="lead reveal">Ligação, SMS e RCS numa infraestrutura feita para quem não pode falhar.</p>
-    <a class="btn reveal" href="../contato/" data-goform>Fale com um especialista</a>
+    <a class="btn reveal" href="../#contato" data-goform>Fale com um especialista</a>
   </div>
 </section>
 
@@ -1788,7 +1790,7 @@
       </div>
       <div><h4>Produto</h4><a href="../produtos/">Ligação gravada</a><a href="../produtos/">SMS</a><a href="../produtos/">SMS Flash</a><a href="../produtos/">RCS</a><a href="../produtos/">Ligação com IA</a><a href="../produtos/#numero">Número virtual</a></div>
       <div><h4>Empresa</h4><a href="../quem-somos/">Quem somos</a><a href="../metodologia/">Blindagem de Atenção</a><a href="../#publicos">Para o seu negócio</a><a href="../clientes/">Clientes</a><a href="../revenda/">Revenda</a></div>
-      <div><h4>Falar com a gente</h4><a href="../contato/" data-goform>Contato</a><a href="https://liguelead.com.br/termos-de-uso/" target="_blank" rel="noopener">Termos de uso</a><a href="https://liguelead.com.br/politica-privacidade/" target="_blank" rel="noopener">Política de privacidade</a></div>
+      <div><h4>Falar com a gente</h4><a href="../#contato" data-goform>Contato</a><a href="https://liguelead.com.br/termos-de-uso/" target="_blank" rel="noopener">Termos de uso</a><a href="https://liguelead.com.br/politica-privacidade/" target="_blank" rel="noopener">Política de privacidade</a></div>
     </div>
     <div class="foot-top"><span>© 2026 LigueLead. Todos os direitos reservados.</span><span>CNPJ 40.288.544/0001-15</span></div>
   </div>
@@ -1796,7 +1798,7 @@
 
 <!-- BARRA FIXA (celular) -->
 <div class="sticky-cta" id="stickyCta" aria-hidden="true">
-  <a class="btn" href="../contato/" data-goform tabindex="-1">Fale com um especialista</a>
+  <a class="btn" href="../#contato" data-goform tabindex="-1">Fale com um especialista</a>
 </div>
 
 <script>
@@ -1967,7 +1969,7 @@ document.documentElement.className='js';
     /* o trecho travado é só enfeite por baixo do blur */
     var FAKE={c:'LS',w:'horário',t:'A ação desta etapa da estratégia',d:'O que o canal faz neste momento e por que ele entra exatamente aqui.'};
     function fake(i){return step({m:'Etapa travada',a:[FAKE,{c:'S',w:'horário',t:'A mensagem deste momento',d:'O texto que o lead recebe e o que ele precisa fazer.'}]},i);}
-    function lock(txt){return '<div class="how-lock"><span class="lk">'+ICON('i-lock')+'</span><p>'+txt+'</p><a class="btn" href="#contato" data-goform>Quero a estratégia completa</a></div>';}
+    function lock(txt){return '<div class="how-lock"><span class="lk">'+ICON('i-lock')+'</span><p>'+txt+'</p><a class="btn" href="../#contato" data-goform>Quero a estratégia completa</a></div>';}
     var FULL=/[?&]completo=1/.test(location.search);
     var CUT='<div class="fcut"><span>Daqui pra baixo fica travado no site</span></div>';
     function render(k){
