@@ -949,6 +949,9 @@
     .how-tab.on::before{border:6px solid var(--teal)}
     .how-tab.on::after{content:"aberta";color:#0E8F7A}
   }
+  /* icones: sem a borda 3D embaixo */
+  .cl-bol img,.qs-emp img,.cl-bol.pl img{box-shadow:0 12px 20px -8px rgba(0,0,0,.5)!important}
+  .ic3d .cl-bol img,.ic3d .qs-emp img,.ic3d .cl-bol.pl img{box-shadow:0 14px 22px -8px rgba(0,0,0,.75)!important}
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
