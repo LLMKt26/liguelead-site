@@ -832,9 +832,6 @@
   .bl-mo.s1 .t1,.bl-mo.s2 .t2,.bl-mo.s3 .t3{opacity:1;transform:none}
   .mo-ph{position:relative;aspect-ratio:526/1138;filter:drop-shadow(0 30px 50px rgba(0,0,0,.6))}
   .mo-ph img{position:absolute;inset:0;width:100%;height:100%}
-  .mo-ph::after{content:"";position:absolute;inset:2% 3%;border-radius:14%/7%;box-shadow:0 0 0 0 rgba(27,204,174,0);pointer-events:none}
-  .bl-mo.s3 .mo-ph::after{animation:moRing 1.6s ease-out .3s 3}
-  @keyframes moRing{0%{box-shadow:0 0 0 0 rgba(27,204,174,.6)}100%{box-shadow:0 0 0 26px rgba(27,204,174,0)}}
   .mo-call{opacity:0;transform:scale(1.03);transition:opacity .6s ease,transform .6s ease}
   .bl-mo.s3 .mo-call{opacity:1;transform:none}
   .mo-ns{position:absolute;left:7.5%;right:7.5%;top:31%;bottom:14%;transition:opacity .5s ease,filter .5s ease}
@@ -847,7 +844,7 @@
   .mo-nt span{display:block;font-size:9px;line-height:1.25;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   @media(max-width:920px){.bl-mo{justify-self:center}}
   @media(max-width:640px){.bl-hero{padding-bottom:36px}.bl-hero-g{gap:26px}.bl-mo{grid-template-columns:1fr;gap:14px;justify-items:center;text-align:center}.mo-txt{width:100%}.mo-n{font-size:72px}.mo-cap{min-height:86px;margin-top:8px}.mo-t b{font-size:20px}.mo-t p{font-size:15px}.mo-ph{width:200px}}
-  @media(prefers-reduced-motion:reduce){.mo-t,.mo-call,.mo-ns,.mo-nt{transition:none}.bl-mo.s3 .mo-ph::after{animation:none}}
+  @media(prefers-reduced-motion:reduce){.mo-t,.mo-call,.mo-ns,.mo-nt{transition:none}}
   /* ---------- barra fixa no celular ---------- */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(38,38,85,.08);transform:translateY(110%);transition:transform .3s var(--ease)}
   .sticky-cta.on{transform:none}
